@@ -52,7 +52,7 @@ Builds: aedsimulator-website" check run on the commit and runs `verify`. A merge
 rule and the list of sites are in
 [Workshop's deploy note](https://github.com/gshaw/Workshop/blob/main/Tooling/deploy.md).
 
-Bunter deploys with `mise run deploy`, from a clean `main` or a detached worktree at `origin/main`.
+Bunter deploys with `mise run deploy`.
 
 GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Cloudflare.
 
