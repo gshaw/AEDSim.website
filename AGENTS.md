@@ -63,13 +63,17 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
 - `layouts/baseof.html` is the page shell. `layouts/_partials/head.html` has the meta and
   Open Graph tags; a page can override the description with `description:` and the preview
   image with `ogimage:` in front matter.
-- `content/`: `_index.md` (the home page), `support.md`, `privacy.md`, `404.md`.
+- `content/`: `_index.md` (the home page), `support.md`, `privacy.md`, `remote.md`, `404.md`.
   `uglyURLs` keeps pages at `/privacy.html`, as before; Cloudflare serves them at
   `/privacy`, the canonical URL.
 - `content/devlog.md` is a historical record. Leave its wording and typos alone; checks
   skip it.
 - `static/` is published as it is: icons, the QR code, screenshots, and `pico.min.css`,
   Pico 1.5 copied in rather than loaded from a CDN.
+- `/remote` is where the code on an AED's screen points, so its path can't change. The app
+  opens the link itself, because `static/.well-known/apple-app-site-association` names the
+  app and that path; a phone without the app gets `content/remote.md`. `static/_headers`
+  gives the file the JSON type Apple asks for.
 - `public/` is build output; it's gitignored.
 
 Hugo doesn't run template code inside Markdown files: a loop over data goes in a
