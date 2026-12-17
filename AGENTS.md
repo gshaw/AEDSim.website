@@ -1,3 +1,5 @@
+<!-- The app ID's prefix and the team ID, both Apple's. cspell:ignore XETZ DYUE -->
+
 # Agent Notes
 
 Background for AI agents working in this repo.
