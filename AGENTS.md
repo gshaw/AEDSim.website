@@ -73,7 +73,8 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
 - `/remote` is where the code on an AED's screen points, so its path can't change. The app
   opens the link itself, because `static/.well-known/apple-app-site-association` names the
   app and that path; a phone without the app gets `content/remote.md`. `static/_headers`
-  gives the file the JSON type Apple asks for.
+  gives the file the JSON type Apple asks for. The app's ID starts with `6CM69XETZ7`, a
+  prefix from before team IDs: with the team ID, `CHT6DYUE9B`, the link never opens the app.
 - `public/` is build output; it's gitignored.
 
 Hugo doesn't run template code inside Markdown files: a loop over data goes in a
