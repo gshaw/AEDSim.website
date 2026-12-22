@@ -1,1 +1,6 @@
-{{ define "main" }}{{ .Content }}{{ end }}
+{{ define "main" }}
+<main class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</main>
+{{ end }}

@@ -3,26 +3,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }}</title>
   {{- $description := or .Params.description site.Params.description }}
-  {{- /* Cloudflare serves /privacy.html at /privacy. */}}
-  {{- $canonical := strings.TrimSuffix ".html" (strings.TrimSuffix "index.html" .Permalink) }}
+  {{- $canonical := partial "canonical.html" . }}
   <meta name="description" content="{{ $description }}">
   <link rel="canonical" href="{{ $canonical }}">
+  {{- if gt (len .AllTranslations) 1 }}
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ partial "canonical.html" . }}">
+  {{- end }}
+  {{- range where .AllTranslations "Language.Lang" "en" }}
+  <link rel="alternate" hreflang="x-default" href="{{ partial "canonical.html" . }}">
+  {{- end }}
+  {{- end }}
 
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ $canonical }}">
-  <meta property="og:image" content="{{ or .Params.ogimage site.Params.icon | absURL }}">
+  <meta property="og:image" content="{{ or .Params.ogimage site.Params.ogimage | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2124" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" sizes="any" href="/favicon.192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="/pico.min.css">
-  <style>
-    h1,
-    h2,
-    h3,
-    h4 {
-      margin-bottom: 0.2em
-    }
-  </style>
+  <link rel="stylesheet" href="/style.css">
 </head>

@@ -1,0 +1,2 @@
+{{- /* A heading's own line breaks: Japanese ones are placed by hand, since Safari breaks them mid-phrase. */}}
+{{- return (replace (htmlEscape .) "\n" "<br>" | safeHTML) -}}

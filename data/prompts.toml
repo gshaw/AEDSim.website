@@ -1,0 +1,75 @@
+# cspell:disable - each language's own name, and what its display shows at Push Shock
+# The app's 18 languages, in the order of its Docs/localization.md. `shock` is
+# state.pushShock.message in that language's Localizable.strings: copy it, never translate it.
+[[languages]]
+code = "en"
+name = "English"
+shock = "Push Shock"
+[[languages]]
+code = "es"
+name = "Español"
+shock = "Presione Descarga"
+[[languages]]
+code = "fr"
+name = "Français"
+shock = "Appuyez sur Choc"
+[[languages]]
+code = "de"
+name = "Deutsch"
+shock = "Schocktaste drücken"
+[[languages]]
+code = "it"
+name = "Italiano"
+shock = "Premere Shock"
+[[languages]]
+code = "pt-BR"
+name = "Português (Brasil)"
+shock = "Pressione Choque"
+[[languages]]
+code = "nl"
+name = "Nederlands"
+shock = "Druk op Schok"
+[[languages]]
+code = "ja"
+name = "日本語"
+shock = "ショックボタンを押してください"
+[[languages]]
+code = "ko"
+name = "한국어"
+shock = "충격 버튼을 누르십시오"
+[[languages]]
+code = "zh-Hans"
+name = "简体中文"
+shock = "按下电击按钮"
+[[languages]]
+code = "zh-Hant"
+name = "繁體中文"
+shock = "按下電擊按鈕"
+[[languages]]
+code = "el"
+name = "Ελληνικά"
+shock = "Πιέστε Σοκ"
+[[languages]]
+code = "pl"
+name = "Polski"
+shock = "Naciśnij przycisk defibrylacji"
+[[languages]]
+code = "sv"
+name = "Svenska"
+shock = "Tryck på Chock"
+[[languages]]
+code = "da"
+name = "Dansk"
+shock = "Tryk på Stød"
+[[languages]]
+code = "nb"
+name = "Norsk"
+shock = "Trykk på Støt"
+[[languages]]
+code = "fi"
+name = "Suomi"
+shock = "Paina iskupainiketta"
+[[languages]]
+code = "tr"
+name = "Türkçe"
+shock = "Şok düğmesine basın"

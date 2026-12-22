@@ -1,1 +1,116 @@
-{{ define "main" }}{{ .Content }}{{ end }}
+{{ define "main" }}
+{{- $shots := printf "/screenshots/%s/" site.Language.Lang }}
+<div class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>{{ partial "lines.html" (T "heroTitle") }}</h1>
+      <p class="lead">{{ T "heroLead" }}</p>
+      {{ partial "badge.html" . }}
+      <p class="small">{{ T "heroFine" }}</p>
+    </div>
+    <img class="iphone" src="{{ $shots }}shock.webp" width="660" height="1434" alt="{{ T "heroAlt" }}">
+  </div>
+</div>
+<main>
+  <section class="wrap feature">
+    <figure class="movie">
+      <video controls playsinline preload="none" poster="/rescue.jpg" width="708" height="1190" aria-label="{{ T "movieLabel" }}">
+        <source src="/rescue.mp4" type="video/mp4">
+      </video>
+      <figcaption>{{ T "movieNote" }}</figcaption>
+    </figure>
+    <div>
+      <h2>{{ partial "lines.html" (T "movieTitle") }}</h2>
+      <p>{{ T "movieText" }}</p>
+      <p>{{ T "movieMore" }}</p>
+    </div>
+  </section>
+  <section class="wrap feature flip">
+    <img class="iphone" loading="lazy" src="{{ $shots }}cpr.webp" width="660" height="1434" alt="{{ T "metronomeAlt" }}">
+    <div>
+      <h2>{{ partial "lines.html" (T "metronomeTitle") }}</h2>
+      <ul class="pills">
+        <li>100</li>
+        <li>105</li>
+        <li class="on">{{ T "bpm" (dict "N" 110) }}</li>
+      </ul>
+      <p>{{ T "metronomeText" }}</p>
+      <p>{{ T "guidelines" }}</p>
+    </div>
+  </section>
+  <section class="wrap feature">
+    <div class="pair">
+      <img class="iphone back" loading="lazy" src="{{ $shots }}aed.webp" width="660" height="1434" alt="">
+      <img class="iphone" loading="lazy" src="{{ $shots }}remote.webp" width="660" height="1434" alt="{{ T "remoteAlt" }}">
+    </div>
+    <div>
+      <h2>{{ partial "lines.html" (T "remoteTitle") }}</h2>
+      <p>{{ T "remoteText" }}</p>
+      <p>{{ T "remoteMore" }}</p>
+      <p><strong>{{ T "remoteFree" }}</strong></p>
+    </div>
+  </section>
+  <section class="wrap feature flip">
+    <img class="iphone" loading="lazy" src="{{ $shots }}foreign.webp" width="660" height="1434" alt="{{ T "languagesAlt" }}">
+    <div>
+      <h2>{{ partial "lines.html" (T "languagesTitle") }}</h2>
+      <p>{{ T "languagesText" }}</p>
+      <p>{{ T "languagesFix" }}</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <ul class="prompts" aria-label="{{ T "languagesGrid" }}">
+      {{- range hugo.Data.prompts.languages }}
+      <li lang="{{ .code }}"><b>{{ .name }}</b><span>{{ .shock }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  <section class="wrap feature">
+    <img class="iphone" loading="lazy" src="{{ $shots }}manual.webp" width="660" height="1434" alt="{{ T "manualAlt" }}">
+    <div>
+      <h2>{{ partial "lines.html" (T "manualTitle") }}</h2>
+      <ul class="pills">
+        <li>{{ T "modeAutomatic" }}</li>
+        <li class="on">{{ T "modeManual" }}</li>
+        <li>{{ T "modeTimer" }}</li>
+      </ul>
+      <p>{{ T "manualText" }}</p>
+      <p>{{ T "manualMore" }}</p>
+    </div>
+  </section>
+  <section class="wrap points">
+    <div><h3>{{ T "whyTitle" }}</h3><p>{{ T "whyText" }}</p></div>
+    <div><h3>{{ T "devicesTitle" }}</h3><p>{{ T "devicesText" }}</p></div>
+    <div><h3>{{ T "privateTitle" }}</h3><p>{{ T "privateText" }}{{ with site.GetPage "/privacy" }} <a href="{{ partial "href.html" . }}">{{ T "privateLink" }}</a>{{ end }}</p></div>
+    <div><h3>{{ T "trainingTitle" }}</h3><p>{{ T "trainingText" }}</p></div>
+  </section>
+  <section class="price">
+    <div class="wrap">
+      <h2>{{ partial "lines.html" (T "priceTitle") }}</h2>
+      <p class="lead">{{ T "priceLead" }}</p>
+      <div class="buys">
+        <div>
+          <h3>{{ T "supportName" }}</h3>
+          <p class="cost">{{ T "price" (dict "Price" (lang.FormatNumber 2 site.Params.price_support)) }}</p>
+          <p>{{ T "supportText" }}</p>
+        </div>
+        <div>
+          <h3>{{ T "remoteName" }}</h3>
+          <p class="cost">{{ T "price" (dict "Price" (lang.FormatNumber 2 site.Params.price_remote)) }}</p>
+          <p>{{ T "remotePitch" }}</p>
+          <p>{{ T "remoteFree" }}</p>
+        </div>
+      </div>
+      <p class="small">{{ T "priceFine" }} {{ T "priceNote" }}</p>
+      <blockquote>
+        <p>{{ T "note" }}</p>
+        <footer>{{ T "noteBy" }}</footer>
+      </blockquote>
+      <div class="get">
+        {{ partial "badge.html" . }}
+        <img class="qr" loading="lazy" src="/qrcode.svg" width="120" height="120" alt="{{ T "qrAlt" }}">
+      </div>
+    </div>
+  </section>
+</main>
+{{ end }}

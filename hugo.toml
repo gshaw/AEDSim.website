@@ -7,17 +7,52 @@ disableKinds = ["taxonomy", "term", "section", "rss", "sitemap", "robotstxt", "4
 # Pages at /privacy.html, the URLs they always had. Cloudflare serves them at /privacy,
 # which is the canonical URL.
 uglyURLs = true
+# English at /, each other language under its code. Every page but the devlog is in
+# every language: scripts/languages.sh fails the check otherwise.
+defaultContentLanguage = "en"
+# With uglyURLs, Hugo writes its redirect from /en/ to / at a broken path, and nothing links to /en/.
+disableDefaultLanguageRedirect = true
 
 [params]
-description = "An automated external defibrillator (AED) simulator for iPhone and iPad. No ads. Privacy respected."
+description = "Practice an AED rescue on your iPhone or iPad with a realistic automated external defibrillator simulator. Free, in 18 languages. No ads. No tracking."
 icon = "/icon.png"
+ogimage = "/og.jpg"
 start_year = 2010
+appstore = "https://apps.apple.com/app/aed-sim/id359990739"
+# Apple's name for the App Store badge in this language.
+badge = "en-us"
+# US dollars, as the App Store sells them in the United States.
+price_support = 4.99
+price_remote = 24.99
 [params.author]
 name = "Gerry Shaw"
 email = "gerry_shaw@yahoo.com"
 url = "https://gshaw.ca"
 
 [markup.goldmark.renderer]
-unsafe = true    # raw HTML in Markdown: screenshots, video, App Store badge
+unsafe = true    # raw HTML in Markdown
 [markup.goldmark.extensions]
 linkify = false # bare URLs stay text, as they always have
+
+[languages.en]
+locale = "en"
+label = "English"
+weight = 1
+# cspell:disable - the other languages' descriptions; cspell checks English only
+[languages.de]
+locale = "de"
+label = "Deutsch"
+weight = 2
+[languages.de.params]
+description = "Übe eine Rettung mit dem AED auf deinem iPhone oder iPad, mit einem realistischen Simulator für automatisierte externe Defibrillatoren. Kostenlos, in 18 Sprachen. Keine Werbung. Kein Tracking."
+ogimage = "/og.de.jpg"
+badge = "de-de"
+[languages.ja]
+locale = "ja"
+label = "日本語"
+weight = 3
+[languages.ja.params]
+description = "iPhoneやiPadでAEDを使った救命を練習できる、リアルな自動体外式除細動器シミュレータ。無料、18言語対応。広告なし。トラッキングなし。"
+ogimage = "/og.ja.jpg"
+badge = "ja-jp"
+# cspell:enable

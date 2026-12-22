@@ -1,0 +1,5 @@
+{{- /* A page's link to /privacy works on Cloudflare. Hugo's own server needs /privacy.html. */}}
+{{- $href := .Destination }}
+{{- if and hugo.IsServer (strings.HasPrefix $href "/") (not (strings.HasSuffix $href "/")) (not (path.Ext $href)) }}{{ $href = printf "%s.html" $href }}{{ end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* no newline after the link */ -}}

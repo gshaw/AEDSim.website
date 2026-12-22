@@ -14,7 +14,7 @@ in a separate repo, `AEDSim`.
 **The repo and the site are both public.** Anything committed here is published.
 
 Keep it minimal. Don't add a theme, Hugo modules, pages or build steps unless asked. Every
-template is in `layouts/`.
+template is in `layouts/`, and `static/style.css` is the only styling, with no script.
 
 ## Commands
 
@@ -24,6 +24,8 @@ mise run check     # build + spell + markdownlint + internal links
 mise run deploy    # guard, check, push, wait for the build, verify
 mise run verify    # curl the live site
 mise run deploy-status  # is main live?
+mise run privacy   # rebuild content/privacy.md from the app repo's policy
+mise run shots     # rebuild the screenshots, link previews and movie from the app's captures
 ```
 
 **The dev URL is `https://as.dev.gshaw.ca`**, on the Mac and the phone over the tailnet.
@@ -31,10 +33,13 @@ Caddy on lagoon forwards it to :4080, so give Gerry that URL to try a branch, ne
 `ts.net` address or a port. One server owns it: `devhost serve as`, run from your
 checkout, stops whatever holds :4080 and runs the dev task there as a launchd job that
 outlives your session (a background command stops at 2 hours). `devhost stop as` ends it.
-How it works: Workshop's `Tooling/one-dev-url.md`.
+How it works: Workshop's `Tooling/one-dev-url.md`. Hugo's own server doesn't serve
+`/privacy.html` at `/privacy` as Cloudflare does, so there `layouts/_partials/href.html`
+and the link render hook keep the `.html`.
 
 **Read the counts, not just the exit code.** lychee prints `N OK` and cspell
-prints `Files checked: N`. A green run over zero files checked nothing.
+prints `Files checked: N`. A green run over zero files checked nothing. `privacy-check`
+says "not checked" where there is no AEDSim checkout, as on GitHub Actions.
 
 ## Deploys
 
@@ -60,24 +65,67 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
 
 ## Layout
 
-- `hugo.toml` holds the site name, description, icon, copyright start year and author.
-  The layout reads them; don't hard-code them in HTML.
-- `layouts/baseof.html` is the page shell. `layouts/_partials/head.html` has the meta and
-  Open Graph tags; a page can override the description with `description:` and the preview
-  image with `ogimage:` in front matter.
-- `content/`: `_index.md` (the home page), `support.md`, `privacy.md`, `remote.md`, `404.md`.
-  `uglyURLs` keeps pages at `/privacy.html`, as before; Cloudflare serves them at
-  `/privacy`, the canonical URL.
-- `content/devlog.md` is a historical record. Leave its wording and typos alone; checks
-  skip it.
-- `static/` is published as it is: icons, the QR code, screenshots, and `pico.min.css`,
-  Pico 1.5 copied in rather than loaded from a CDN.
+- `hugo.toml` holds the site name, description, icon, link preview, App Store link, the
+  two prices, copyright start year and author, and each language. The layout reads them;
+  don't hard-code them in HTML.
+- `layouts/baseof.html` is the page shell: the header with the language menu, and the
+  footer. `layouts/_partials/head.html` has the meta and Open Graph tags; a page can
+  override the description with `description:` and the preview image with `ogimage:` in
+  front matter.
+- `layouts/home.html` is the home page. Its words are in `i18n/<lang>.toml`, and
+  `content/_index.md` holds only its title.
+- `content/`: `_index.md`, `support.md`, `privacy.md`, `remote.md`, `404.md`, each also
+  as `<page>.<lang>.md`. `uglyURLs` keeps pages at `/privacy.html`, as before; Cloudflare
+  serves them at `/privacy`, the canonical URL.
+- **`content/privacy.md` is generated. Never edit it.** Change `Docs/privacy-policy.md`
+  in the AEDSim repo, merge it, then run `mise run privacy` here and translate the change
+  into each `privacy.<lang>.md`, setting its `updated:` to match. `mise run check` fails
+  on the Mac when the page and the policy differ, and everywhere when a translation's
+  `updated:` is behind.
+- `content/devlog.md` is a historical record, in English only. Leave its wording and
+  typos alone; checks skip it.
+- `static/style.css` is the look, light and dark by the reader's setting. Its colors are
+  the app's: the orange background, the AED's dark panel and its display.
+- `static/screenshots/<lang>/`, `og.<lang>.jpg`, `rescue.mp4` and `rescue.jpg` are built
+  by `scripts/shots.py` from the app's raw 4.0 captures in `~/Developer/AEDSim.screenshots`:
+  the app's own screens with no backdrop or caption. The page draws the phone around
+  them in CSS and writes the captions as text. Keep the app's own look: no redrawn
+  device faces, and never the Desert background, which 4.0 removed.
+- `data/prompts.toml` lists the app's 18 languages and what the display shows at Push
+  Shock in each, copied from the app's `Localizable.strings`.
+- `static/` is otherwise published as it is: icons, the QR code and the heart trace.
 - `/remote` is where the code on an AED's screen points, so its path can't change. The app
   opens the link itself, because `static/.well-known/apple-app-site-association` names the
   app and that path; a phone without the app gets `content/remote.md`. `static/_headers`
   gives the file the JSON type Apple asks for. The app's ID starts with `6CM69XETZ7`, a
   prefix from before team IDs: with the team ID, `CHT6DYUE9B`, the link never opens the app.
-- `public/` is build output; it's gitignored.
+- `public/` is build output and `tmp/` is scratch; both are gitignored.
+
+## Languages
+
+The site is in English at `/`, German at `/de/` and Japanese at `/ja/`, with Hugo's
+multilingual mode. The app has 18 languages; the rest follow the same way:
+
+1. `[languages.<lang>]` in `hugo.toml`, with its label, description, `ogimage` and
+   Apple's badge name.
+2. `i18n/<lang>.toml` and each `content/<page>.<lang>.md`. `content/404.<lang>.md`
+   needs `url: /<lang>/404.html`.
+3. `mise run shots` for its screenshots, and add it to `verify` in `.mise.toml` and to
+   cspell's ignored paths.
+
+The language menu lists each page's other languages, with no redirect by browser
+language. `mise run check` fails when a page or an i18n key is missing in a language
+(`scripts/languages.sh`, and Hugo's `--printI18nWarnings`). cspell checks English only.
+
+Take the words from the AEDSim repo before writing new ones: the listing in
+`AppStore/metadata/`, the screenshots' captions in `AppStore/media/captions/` and the
+app's own `Localizable.strings`, which has each language's name for the badge, the
+remote and every setting. Follow its `Docs/localization.md`: AED Sim and Instructor
+Remote stay in English, and no language says donate or tip. No native speaker has
+checked any translation, so every translated page says it is a draft and that the
+English one counts. Never call a language reviewed.
+
+A Japanese heading's line breaks are placed by hand, as `\n` in its i18n string.
 
 Hugo doesn't run template code inside Markdown files: a loop over data goes in a
 shortcode in `layouts/_shortcodes/`. A link with spaces needs angle brackets:
@@ -85,9 +133,11 @@ shortcode in `layouts/_shortcodes/`. A link with spaces needs angle brackets:
 
 ## Writing
 
-- Medical claims must match the released app. The CPR guidelines line in `index.md` was
-  checked against the 2025 AHA guidelines in September 2026; check again when the app or
-  the guidelines change.
+- Every claim must match the released app: check it against the AEDSim repo on
+  `origin/main`. The CPR guidelines line (`guidelines` in `i18n/`) is the App Store
+  listing's, checked against the 2025 AHA guidelines in September 2026; check again when
+  the app or the guidelines change.
+- Prices are in US dollars and say so: the App Store shows each reader their own.
 - Say "automated external defibrillator", not "automatic".
 
 ## Suppressions
@@ -101,3 +151,5 @@ word to `cspell.config.yaml` only once a second file needs it.
 - Branch names are flat and short: `<issue>-<slug>`, no `claude/` prefix.
 - Issue and PR bodies aren't hard-wrapped.
 - Squash-merge only.
+- Mockups and PR screenshots: redline, per [Docs/mockups.md](Docs/mockups.md). Shown
+  inline, never a Claude Artifact.

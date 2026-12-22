@@ -7,7 +7,10 @@ ignorePaths:
   - ".claude"
   - "public"
   - "resources"
-  - "pico.min.css"
+  - "tmp"
+  # English only: the other languages are checked by reading them.
+  - "content/**/*.{de,ja}.md"
+  - "i18n/{de,ja}.toml"
   - "content/devlog.md" # historical record, kept as written
 words:
   - devhost
@@ -15,5 +18,5 @@ words:
   - gshaw
   - aedsimulator # the Worker's name, from the old Pages project
   - ogimage # front matter key for the Open Graph image
-  - pico
   - qrcode
+  - xcprivacy # the app's privacy manifest, named in the privacy policy

@@ -1,33 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ site.Language.Locale }}">
 
 {{ partial "head.html" . }}
 
-<body>
-  <main class="container">
-    <h1>
-      <a href="/">
-        <img alt="{{ site.Title }} app icon" src="{{ site.Params.icon }}" width="50" style="border-radius: 10%">
-      </a>
-      <span style="vertical-align: middle">{{ .Title }}</span>
-    </h1>
+<body{{ if .IsHome }} class="home"{{ end }}>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="{{ partial "href.html" site.Home }}"><img src="{{ site.Params.icon }}" alt="" width="40" height="40">{{ site.Title }}</a>
+      {{ partial "languages.html" . }}
+    </div>
+  </header>
 
-    {{ block "main" . }}{{ .Content }}{{ end }}
+  {{ block "main" . }}{{ end }}
 
-    <hr>
-
+  <footer>
+    <nav>
+      <a href="{{ partial "href.html" site.Home }}">{{ site.Title }}</a>
+      {{- with site.GetPage "/support" }}
+      <a href="{{ partial "href.html" . }}">{{ T "support" }}</a>
+      {{- end }}
+      {{- with site.GetPage "/privacy" }}
+      <a href="{{ partial "href.html" . }}">{{ T "privacy" }}</a>
+      {{- end }}
+      {{- /* The devlog is English only. */}}
+      {{- with site.GetPage "/devlog" }}
+      <a href="{{ partial "href.html" . }}">{{ T "devlog" }}</a>
+      {{- end }}
+    </nav>
+    <p>{{ T "trainingOnly" }}</p>
+    {{- if ne site.Language.Lang "en" }}
     <p>
-      <a href="/">{{ site.Title }}</a>
-      •
-      <a href="/support">Support</a>
-      •
-      <a href="/privacy">Privacy Policy</a>
-      •
-      <a href="/devlog">Devlog</a>
-      •
-      © {{ site.Params.start_year }} - {{ now.Year }} <a href="{{ site.Params.author.url }}">{{ site.Params.author.name }}</a>
+      {{ T "draft" }}
+      {{- range where .AllTranslations "Language.Lang" "en" }}
+      <a href="{{ partial "href.html" . }}" hreflang="en">{{ T "draftEnglish" }}</a>
+      {{- end }}
+      · <a href="mailto:{{ site.Params.author.email }}?subject=%5BAED%20Sim%5D%20{{ site.Language.Label | urlquery }}">{{ T "draftFix" }}</a>
     </p>
-  </main>
+    {{- end }}
+    <p>© {{ site.Params.start_year }}–{{ now.Year }} <a href="{{ site.Params.author.url }}">{{ site.Params.author.name }}</a></p>
+  </footer>
 </body>
 
 </html>
