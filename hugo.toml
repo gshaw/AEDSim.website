@@ -176,3 +176,10 @@ description = "iPhone veya iPad’inizde OED ile kurtarma alıştırması yapın
 ogimage = "/og.tr.jpg"
 badge = "tr-tr"
 # cspell:enable
+
+# Cloudflare has browsers ask again each time. Hugo's own server says nothing, and Safari then
+# runs an old script with a new page.
+[[server.headers]]
+for = "/**"
+[server.headers.values]
+Cache-Control = "no-cache"
