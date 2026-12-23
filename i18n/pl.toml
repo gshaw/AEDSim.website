@@ -51,6 +51,9 @@ automaticAlt = "AED Sim w trybie automatycznym z tłem „Cyfrowe”: wyświetla
 manualAlt = "AED Sim w trybie ręcznym z tłem „Cyfrowe”: wyświetlacz pokazuje „Naciśnij przycisk analizy”, a kontrolka żółtego przycisku analizy świeci."
 timerAlt = "AED Sim jako minutnik RKO z tłem „Cyfrowe”: wyświetlacz pokazuje „Rozpocznij resuscytację” i odlicza czas, bez przycisków analizy i defibrylacji."
 
+reviewsTitle = "Pięciogwiazdkowe recenzje z App Store"
+reviewsStars = "5 na 5 gwiazdek"
+
 whyTitle = "Dlaczego warto ćwiczyć"
 whyText = "AED podaje impuls elektryczny osobie z zatrzymaniem krążenia. Umiejętność jego użycia jest ważna dla strażaków, ratowników, pielęgniarek, lekarzy i wszystkich innych."
 devicesTitle = "iPhone i iPad"

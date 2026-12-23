@@ -54,6 +54,9 @@ automaticAlt = "AED Sim in automatic mode with the Digital background: the displ
 manualAlt = "AED Sim in manual mode with the Digital background: the display reads Push Analyze, and the yellow Analyze key’s light is on."
 timerAlt = "AED Sim as a CPR timer with the Digital background: the display reads Perform CPR and counts down, and there are no Analyze or Shock keys."
 
+reviewsTitle = "Five-star reviews from the App Store"
+reviewsStars = "5 out of 5 stars"
+
 whyTitle = "Why practice"
 whyText = "An AED gives a shock of electricity to somebody in cardiac arrest. Knowing how to use one matters for firefighters, EMTs, paramedics, nurses, doctors and everyone else."
 devicesTitle = "iPhone and iPad"

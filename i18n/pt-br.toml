@@ -51,6 +51,9 @@ automaticAlt = "O AED Sim no modo automático com o fundo Digital: o visor mostr
 manualAlt = "O AED Sim no modo manual com o fundo Digital: o visor mostra “Pressione Análise”, e a luz do botão amarelo Análise está acesa."
 timerAlt = "O AED Sim como timer de RCP com o fundo Digital: o visor mostra “Inicie a RCP” e faz a contagem regressiva, sem os botões Análise e Choque."
 
+reviewsTitle = "Avaliações de cinco estrelas na App Store"
+reviewsStars = "5 de 5 estrelas"
+
 whyTitle = "Por que praticar"
 whyText = "Um DEA aplica um choque elétrico em uma pessoa em parada cardíaca. Saber usar um é importante para bombeiros, socorristas, paramédicos, enfermeiros, médicos e todas as outras pessoas."
 devicesTitle = "iPhone e iPad"

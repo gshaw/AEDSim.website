@@ -131,6 +131,13 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
   .prompts li { box-shadow: 0 0 0 1px var(--rule); }
 }
 
+.reviews { padding-top: 96px; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; hyphens: manual; }
+.quotes figure { display: flex; flex-direction: column; margin: 0; padding: 22px 24px; background: var(--band); border-radius: 18px; }
+.quotes blockquote { flex: 1; max-width: none; margin: .5em 0 .7em; padding: 0; border: 0; }
+.quotes figcaption { font-size: .9rem; color: var(--soft); }
+.stars { color: var(--orange); font-size: 1.15rem; line-height: 1; letter-spacing: .1em; }
+
 .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; padding-top: 96px; }
 .points p { margin: 0; font-size: 1rem; color: var(--soft); }
 
@@ -173,7 +180,7 @@ body > footer p { max-width: 64ch; margin: .8em auto 0; text-wrap: balance; }
   .hero .wrap { padding-top: 16px; padding-bottom: 88px; }
   .feature { padding-top: 64px; }
   .feature > :first-child { order: 2; }
-  .points, .price { padding-top: 64px; }
+  .reviews, .points, .price { padding-top: 64px; }
   .price { margin-top: 64px; padding-bottom: 56px; }
   .qr { display: none; }
 }

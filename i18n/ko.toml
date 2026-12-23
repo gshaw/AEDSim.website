@@ -51,6 +51,9 @@ automaticAlt = "디지털 배경의 자동 모드 AED Sim: 화면에 “분석 �
 manualAlt = "디지털 배경의 수동 모드 AED Sim: 화면에 “분석 버튼을 누르십시오”라고 표시되고, 노란색 분석 버튼의 표시등이 켜져 있습니다."
 timerAlt = "디지털 배경의 CPR 타이머 모드 AED Sim: 화면에 “CPR을 시작하십시오”라고 표시되고 카운트다운이 진행되며, 분석 버튼과 충격 버튼은 없습니다."
 
+reviewsTitle = "App Store 별점 5점 리뷰"
+reviewsStars = "별점 5점 만점에 5점"
+
 whyTitle = "왜 연습해야 할까요"
 whyText = "AED는 심정지 환자에게 전기 충격을 주는 장치입니다. 소방관, 응급구조사, 간호사, 의사는 물론 모든 사람에게 사용법을 아는 것이 중요합니다."
 devicesTitle = "iPhone과 iPad"

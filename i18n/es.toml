@@ -51,6 +51,9 @@ automaticAlt = "AED Sim en modo automático con el fondo Digital: la pantalla mu
 manualAlt = "AED Sim en modo manual con el fondo Digital: la pantalla muestra «Presione Análisis» y la luz del botón amarillo de análisis está encendida."
 timerAlt = "AED Sim como temporizador de RCP con el fondo Digital: la pantalla muestra «Iniciar RCP» y una cuenta atrás, sin botones de análisis ni de descarga."
 
+reviewsTitle = "Reseñas de cinco estrellas en el App Store"
+reviewsStars = "5 de 5 estrellas"
+
 whyTitle = "Por qué practicar"
 whyText = "Un DEA administra una descarga eléctrica a una persona en paro cardíaco. Saber usarlo es importante para bomberos, técnicos en emergencias, paramédicos, personal de enfermería, médicos y para todos los demás."
 devicesTitle = "iPhone y iPad"

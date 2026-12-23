@@ -91,6 +91,18 @@
       <p>{{ T "manualMore" }}</p>
     </div>
   </section>
+  <section class="wrap reviews">
+    <h2>{{ partial "lines.html" (T "reviewsTitle") }}</h2>
+    <div class="quotes">
+      {{- range hugo.Data.reviews.reviews }}
+      <figure>
+        <span class="stars" role="img" aria-label="{{ T "reviewsStars" }}">★★★★★</span>
+        <blockquote lang="en"><p>{{ .text }}</p></blockquote>
+        <figcaption><span translate="no">{{ .name }}</span>, {{ .date.Year }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </section>
   <section class="wrap points">
     <div><h3>{{ T "whyTitle" }}</h3><p>{{ T "whyText" }}</p></div>
     <div><h3>{{ T "devicesTitle" }}</h3><p>{{ T "devicesText" }}</p></div>

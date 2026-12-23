@@ -51,6 +51,9 @@ automaticAlt = "AED Sim im automatischen Modus mit dem Hintergrund Digital: Das 
 manualAlt = "AED Sim im manuellen Modus mit dem Hintergrund Digital: Das Display zeigt „Analysetaste drücken“, und die Lampe der gelben Analysetaste leuchtet."
 timerAlt = "AED Sim als HLW-Timer mit dem Hintergrund Digital: Das Display zeigt „Wiederbelebung beginnen“ und einen Countdown, und es gibt weder Analyse- noch Schocktaste."
 
+reviewsTitle = "Fünf-Sterne-Rezensionen aus dem App Store"
+reviewsStars = "5 von 5 Sternen"
+
 whyTitle = "Warum üben"
 whyText = "Ein AED gibt einem Menschen mit Kreislaufstillstand einen Stromstoß ab. Ihn bedienen zu können ist wichtig für Feuerwehr, Rettungsdienst, Pflegekräfte, Ärzte und alle anderen."
 devicesTitle = "iPhone und iPad"

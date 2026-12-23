@@ -52,5 +52,5 @@ r.write("b-home-de-dark", s, extra_css=dark())
 
 ## Cast
 
-The site shows no person's data. Its screenshots come from the app's own captures, whose
+The site shows no person's data but the App Store nicknames on the reviews it quotes. Its screenshots come from the app's own captures, whose
 AED is Blue Heron and whose instructor is Sam.

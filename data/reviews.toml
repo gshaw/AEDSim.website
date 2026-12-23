@@ -1,0 +1,19 @@
+# Real App Store reviews, each 5 stars, newest first. Copy a review's own words and never edit or
+# translate them; whole sentences may be left off the end. `asc reviews --app 359990739 --stars 5` lists them.
+# cspell:ignore Kaerinne musicwatcher -- reviewers' App Store nicknames
+[[reviews]]
+name = "Car Park D"
+date = 2025-08-19
+text = "I use this to practice single and two person CPR as a volunteer emergency responder. The voice prompts and timings work well for me in the default setting."
+[[reviews]]
+name = "Kaerinne"
+date = 2021-03-09
+text = "This is exactly what I need for our tabletop drill. Thanks a lot for the app, Dev!"
+[[reviews]]
+name = "Kristen35"
+date = 2010-08-29
+text = "I use this app when I'm teaching a CPR class to only a few people in the home setting. It works perfectly."
+[[reviews]]
+name = "musicwatcher 24/7"
+date = 2010-03-21
+text = "I have been searching the app store for months trying every AED app out there and this by far is the most realistic app out there."

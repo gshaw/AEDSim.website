@@ -51,6 +51,9 @@ automaticAlt = "AED Sim automaattisessa tilassa, taustana Digitaalinen: näytös
 manualAlt = "AED Sim manuaalisessa tilassa, taustana Digitaalinen: näytössä lukee ”Paina analyysipainiketta”, ja keltaisen analyysipainikkeen valo palaa."
 timerAlt = "AED Sim elvytysajastimena, taustana Digitaalinen: näytössä lukee ”Aloita elvytys”, ja ajanlasku on käynnissä. Analyysi- ja iskupainiketta ei ole."
 
+reviewsTitle = "Viiden tähden arvosteluja App Storesta"
+reviewsStars = "5/5 tähteä"
+
 whyTitle = "Miksi harjoitella"
 whyText = "AED antaa sähköiskun ihmiselle, jonka sydän on pysähtynyt. Sen käytön osaaminen on tärkeää palomiehille, ensihoitajille, sairaanhoitajille, lääkäreille ja kaikille muille."
 devicesTitle = "iPhone ja iPad"

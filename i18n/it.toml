@@ -51,6 +51,9 @@ automaticAlt = "AED Sim in modalità automatica con lo sfondo Digitale: il displ
 manualAlt = "AED Sim in modalità manuale con lo sfondo Digitale: il display mostra “Premere Analisi” e la spia del pulsante giallo Analisi è accesa."
 timerAlt = "AED Sim come timer RCP con lo sfondo Digitale: il display mostra “Iniziare RCP” e un conto alla rovescia, senza i pulsanti Analisi e Shock."
 
+reviewsTitle = "Recensioni a cinque stelle su App Store"
+reviewsStars = "5 stelle su 5"
+
 whyTitle = "Perché esercitarsi"
 whyText = "Un DAE eroga una scarica elettrica a una persona in arresto cardiaco. Saperlo usare è importante per vigili del fuoco, soccorritori, paramedici, infermieri, medici e per tutti gli altri."
 devicesTitle = "iPhone e iPad"

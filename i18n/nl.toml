@@ -51,6 +51,9 @@ automaticAlt = "AED Sim in de automatische modus met de achtergrond Digitaal: he
 manualAlt = "AED Sim in de handmatige modus met de achtergrond Digitaal: het scherm toont ‘Druk op Analyse’, en het lampje van de gele analyseknop brandt."
 timerAlt = "AED Sim als reanimatietimer met de achtergrond Digitaal: het scherm toont ‘Start reanimatie’ en telt af, zonder analyseknop of schokknop."
 
+reviewsTitle = "Vijfsterrenrecensies uit de App Store"
+reviewsStars = "5 van de 5 sterren"
+
 whyTitle = "Waarom oefenen"
 whyText = "Een AED geeft een elektrische schok aan iemand met een hartstilstand. Weten hoe je er een gebruikt is belangrijk voor brandweer, ambulancepersoneel, verpleegkundigen, artsen en iedereen daarbuiten."
 devicesTitle = "iPhone en iPad"

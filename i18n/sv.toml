@@ -51,6 +51,9 @@ automaticAlt = "AED Sim i automatiskt läge med bakgrunden Digital: skärmen vis
 manualAlt = "AED Sim i manuellt läge med bakgrunden Digital: skärmen visar ”Tryck på Analys”, och lampan på den gula analysknappen lyser."
 timerAlt = "AED Sim som HLR-timer med bakgrunden Digital: skärmen visar ”Påbörja HLR” och räknar ner, utan analysknapp och chockknapp."
 
+reviewsTitle = "Femstjärniga recensioner från App Store"
+reviewsStars = "5 av 5 stjärnor"
+
 whyTitle = "Varför öva"
 whyText = "En AED ger en elektrisk stöt till någon med hjärtstopp. Att kunna använda en är viktigt för brandmän, ambulanspersonal, sjuksköterskor, läkare och alla andra."
 devicesTitle = "iPhone och iPad"

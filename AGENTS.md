@@ -165,6 +165,9 @@ shortcode in `layouts/_shortcodes/`. A link with spaces needs angle brackets:
   the app or the guidelines change.
 - Prices are in US dollars and say so: the App Store shows each reader their own.
 - Say "automated external defibrillator", not "automatic".
+- The home page's reviews (`data/reviews.toml`) are real App Store reviews in their writers'
+  own words. Never write, edit or translate one. Leave out any that praises something the app no
+  longer does, or says it saved a life: AED Sim is for training only.
 
 ## Suppressions
 

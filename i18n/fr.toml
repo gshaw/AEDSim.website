@@ -51,6 +51,9 @@ automaticAlt = "AED Sim en mode automatique avec l’arrière-plan Numérique :
 manualAlt = "AED Sim en mode manuel avec l’arrière-plan Numérique : l’écran affiche « Appuyez sur Analyse » et le voyant du bouton Analyse jaune est allumé."
 timerAlt = "AED Sim comme minuteur RCP avec l’arrière-plan Numérique : l’écran affiche « Commencez la RCP » et un compte à rebours, sans bouton Analyse ni bouton Choc."
 
+reviewsTitle = "Avis cinq étoiles sur l’App Store"
+reviewsStars = "5 étoiles sur 5"
+
 whyTitle = "Pourquoi s’entraîner"
 whyText = "Un DAE délivre un choc électrique à une personne en arrêt cardiaque. Savoir s’en servir compte pour les pompiers, les ambulanciers, les infirmiers, les médecins et tous les autres."
 devicesTitle = "iPhone et iPad"

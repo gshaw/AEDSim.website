@@ -51,6 +51,9 @@ automaticAlt = "自动模式下使用“数码”背景的 AED Sim：显示屏�
 manualAlt = "手动模式下使用“数码”背景的 AED Sim：显示屏上显示“按下分析按钮”，黄色分析按钮的指示灯亮着。"
 timerAlt = "心肺复苏计时器模式下使用“数码”背景的 AED Sim：显示屏上显示“开始心肺复苏”并倒计时，没有分析按钮和电击按钮。"
 
+reviewsTitle = "App Store 五星评论"
+reviewsStars = "5 星（满分 5 星）"
+
 whyTitle = "为什么要练习"
 whyText = "AED 用于对心脏骤停者实施电击。无论是消防员、急救人员、护士、医生，还是其他任何人，学会使用都很重要。"
 devicesTitle = "iPhone 和 iPad"
