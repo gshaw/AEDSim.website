@@ -28,12 +28,15 @@
   <section class="wrap feature flip">
     <img class="iphone" loading="lazy" src="{{ $shots }}cpr.webp" width="660" height="1434" alt="{{ T "metronomeAlt" }}">
     <div>
-      <h2>{{ partial "lines.html" (T "metronomeTitle") }}</h2>
-      <ul class="pills">
-        <li>100</li>
-        <li>105</li>
-        <li class="on">{{ T "bpm" (dict "N" 110) }}</li>
-      </ul>
+      <h2 id="metronome">{{ partial "lines.html" (T "metronomeTitle") }}</h2>
+      <div class="pills metronome" role="radiogroup" aria-labelledby="metronome" data-tick="/metronome.wav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <label><input type="radio" name="metronome" value="0" autocomplete="off" checked><span>{{ T "off" }}</span></label>
+        {{- range slice 100 105 110 }}
+        {{- $tempo := T "bpm" (dict "N" .) }}
+        <label><input type="radio" name="metronome" value="{{ . }}" autocomplete="off" aria-label="{{ $tempo }}"><span aria-hidden="true">{{ cond (eq . 110) $tempo . }}</span></label>
+        {{- end }}
+      </div>
       <p>{{ T "metronomeText" }}</p>
       <p>{{ T "guidelines" }}</p>
     </div>
@@ -65,16 +68,26 @@
       {{- end }}
     </ul>
   </section>
-  <section class="wrap feature">
-    <img class="iphone" loading="lazy" src="{{ $shots }}manual.webp" width="660" height="1434" alt="{{ T "manualAlt" }}">
+  {{- /* The app's three modes, by its own names for them. The checked one's picture and line show, with no script. */}}
+  {{- $modes := slice "automatic" "manual" "timer" }}
+  <section class="wrap feature modes">
+    <div class="swap">
+      {{- range $modes }}
+      <img class="iphone" loading="lazy" src="{{ $shots }}{{ . }}.webp" width="660" height="1434" alt="{{ T (printf "%sAlt" .) }}" data-mode="{{ . }}">
+      {{- end }}
+    </div>
     <div>
-      <h2>{{ partial "lines.html" (T "manualTitle") }}</h2>
-      <ul class="pills">
-        <li>{{ T "modeAutomatic" }}</li>
-        <li class="on">{{ T "modeManual" }}</li>
-        <li>{{ T "modeTimer" }}</li>
-      </ul>
-      <p>{{ T "manualText" }}</p>
+      <h2 id="modes">{{ partial "lines.html" (T "manualTitle") }}</h2>
+      <div class="pills" role="radiogroup" aria-labelledby="modes">
+        {{- range $modes }}
+        <label><input type="radio" name="mode" value="{{ . }}" autocomplete="off"{{ if eq . "manual" }} checked{{ end }}><span>{{ T (printf "mode%s" (title .)) }}</span></label>
+        {{- end }}
+      </div>
+      <div class="swap">
+        {{- range $modes }}
+        <p data-mode="{{ . }}">{{ T (printf "%sText" .) }}</p>
+        {{- end }}
+      </div>
       <p>{{ T "manualMore" }}</p>
     </div>
   </section>

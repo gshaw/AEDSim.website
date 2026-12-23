@@ -14,7 +14,8 @@ in a separate repo, `AEDSim`.
 **The repo and the site are both public.** Anything committed here is published.
 
 Keep it minimal. Don't add a theme, Hugo modules, pages or build steps unless asked. Every
-template is in `layouts/`, and `static/style.css` is the only styling, with no script.
+template is in `layouts/`, `static/style.css` is the only styling, and `static/site.js` is
+the only script.
 
 ## Commands
 
@@ -25,7 +26,7 @@ mise run deploy    # guard, check, push, wait for the build, verify
 mise run verify    # curl the live site
 mise run deploy-status  # is main live?
 mise run privacy   # rebuild content/privacy.md from the app repo's policy
-mise run shots     # rebuild the screenshots, link previews and movie from the app's captures
+mise run shots     # rebuild the screenshots, link previews, movie and tick from the app
 ```
 
 **The dev URL is `https://as.dev.gshaw.ca`**, on the Mac and the phone over the tailnet.
@@ -82,15 +83,25 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   into each `privacy.<lang>.md`, setting its `updated:` to match. `mise run check` fails
   on the Mac when the page and the policy differ, and everywhere when a translation's
   `updated:` is behind.
-- `content/devlog.md` is a historical record, in English only. Leave its wording and
-  typos alone; checks skip it.
+- `content/devlog.md` is Gerry's dev log, in English only, newest first. Its 2023 entries
+  are his own notes: leave their wording and typos alone. Later entries are written from
+  the AEDSim repo's commits and pull requests in the same style, and say so. Checks skip it.
 - `static/style.css` is the look, light and dark by the reader's setting. Its colors are
   the app's: the orange background, the AED's dark panel and its display.
+- `static/site.js` does two things on the home page. The metronome's pills play
+  `static/metronome.wav`, one tick cut from the app's own recording, at the app's three
+  tempos. The mode pills step through the three modes once when their picture scrolls into
+  view, and never with Reduce Motion. The mode pills themselves need no script: they are
+  radio buttons, and `:has()` shows the checked one's picture. Sound never starts by itself.
 - `static/screenshots/<lang>/`, `og.<lang>.jpg`, `rescue.mp4` and `rescue.jpg` are built
   by `scripts/shots.py` from the app's raw 4.0 captures in `~/Developer/AEDSim.screenshots`:
   the app's own screens with no backdrop or caption. The page draws the phone around
   them in CSS and writes the captions as text. Keep the app's own look: no redrawn
   device faces, and never the Desert background, which 4.0 removed.
+- Six captures are the store's, listed in the AEDSim repo's `Docs/build-pipeline.md`.
+  `automatic` and `timer` are this site's, for the mode pills, shot the same way as the
+  store's `manual` on an iPhone 18 Pro Max, with `-remoteDemoStep analyze -mode automatic`
+  and `-remoteDemoStep performCPR -mode timer` in place of its step and mode.
 - `data/prompts.toml` lists the app's 18 languages and what the display shows at Push
   Shock in each, copied from the app's `Localizable.strings`.
 - `static/` is otherwise published as it is: icons, the QR code and the heart trace.

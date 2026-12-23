@@ -87,9 +87,39 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
 .flip > :first-child { order: 2; }
 .feature p { max-width: 46ch; color: var(--soft); }
 .feature strong { color: var(--text); }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.1em; padding: 0; list-style: none; font-size: .95rem; font-weight: 700; }
-.pills li { padding: .2em .9em; border: 1.5px solid var(--rule); border-radius: 999px; }
-.pills .on { background: var(--orange); border-color: var(--orange); color: #1f2124; }
+
+/* A row of radio buttons drawn as pills. The input lies over its pill, so the pill is what is tapped. */
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 1.1em; font-size: .95rem; font-weight: 700; }
+.pills label { position: relative; }
+.pills input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pills input + span { display: block; padding: .32em .95em; border: 1.5px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+.pills input:hover + span { border-color: var(--soft); }
+.pills input:checked + span { background: var(--orange); border-color: var(--orange); color: #1f2124; }
+.pills input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* The metronome's pills are the app's own choices. While one plays, the speaker lights and the pill beats in time. */
+.metronome svg { flex: none; color: var(--soft); }
+.metronome.playing svg { color: var(--orange); }
+@keyframes beat { from { transform: scale(1.1); } 40%, to { transform: none; } }
+/* Without script nothing can play: the three tempos, and no Off. */
+@media (scripting: none) {
+  .metronome { pointer-events: none; }
+  .metronome svg, .metronome label:first-of-type { display: none; }
+}
+
+/* One picture and one line per mode, stacked in one cell so nothing moves when the mode changes.
+   Manual shows where :has() is missing. */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; margin-top: 0; margin-bottom: 0; }
+.pills + .swap { margin: 1em 0; }
+.swap > :not([data-mode="manual"]) { opacity: 0; visibility: hidden; }
+.modes:has(:checked:not([value="manual"])) [data-mode="manual"] { opacity: 0; visibility: hidden; }
+.modes:has([value="automatic"]:checked) [data-mode="automatic"] { opacity: 1; visibility: visible; }
+.modes:has([value="timer"]:checked) [data-mode="timer"] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .metronome.playing :checked + span { animation: beat var(--beat) infinite; }
+  .swap > * { transition: opacity .3s, visibility .3s; }
+}
 
 /* Each language as a small AED: its name on the panel, its Push Shock on the display. */
 .prompts { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; margin: 56px 0 0; padding: 0; list-style: none; hyphens: manual; }
@@ -138,6 +168,8 @@ body > footer p { max-width: 64ch; margin: .8em auto 0; text-wrap: balance; }
   .top .wrap { gap: 10px; }
   .brand { gap: 10px; }
   .languages summary { padding: 7px 12px; font-size: .9rem; }
+  .pills { gap: 6px; }
+  .pills input + span { padding: .32em .8em; }
   .hero .wrap, .feature { grid-template-columns: 1fr; gap: 36px; }
   .hero .wrap { padding-top: 16px; padding-bottom: 88px; }
   .feature { padding-top: 64px; }
