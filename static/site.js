@@ -51,29 +51,3 @@ if (metronome) {
     if (document.hidden) silence();
   });
 }
-
-const modes = document.querySelector('.modes');
-if (modes && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const choices = [...modes.querySelectorAll('input')];
-  let pass;
-  // Once, when the picture comes into view, each mode shows in turn and it ends where it began.
-  // Three changes 1.6 s apart end inside the 5 s WCAG 2.2.2 allows motion that nobody started.
-  const seen = new IntersectionObserver(
-    ([picture]) => {
-      if (!picture.isIntersecting) return;
-      seen.disconnect();
-      let left = choices.length;
-      pass = setInterval(() => {
-        choices[(choices.findIndex((choice) => choice.checked) + 1) % choices.length].checked = true;
-        left -= 1;
-        if (!left) clearInterval(pass);
-      }, 1600);
-    },
-    { threshold: 0.5 },
-  );
-  seen.observe(modes.querySelector('.swap'));
-  modes.addEventListener('change', () => {
-    seen.disconnect();
-    clearInterval(pass);
-  });
-}

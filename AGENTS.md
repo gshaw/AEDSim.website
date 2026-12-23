@@ -88,11 +88,11 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   the AEDSim repo's commits and pull requests in the same style, and say so. Checks skip it.
 - `static/style.css` is the look, light and dark by the reader's setting. Its colors are
   the app's: the orange background, the AED's dark panel and its display.
-- `static/site.js` does two things on the home page. The metronome's pills play
+- `static/site.js` does one thing, on the home page: the metronome's pills play
   `static/metronome.wav`, one tick cut from the app's own recording, at the app's three
-  tempos. The mode pills step through the three modes once when their picture scrolls into
-  view, and never with Reduce Motion. The mode pills themselves need no script: they are
-  radio buttons, and `:has()` shows the checked one's picture. Sound never starts by itself.
+  tempos. Sound never starts by itself.
+- The mode pills need no script: they are radio buttons, and `:has()` shows the checked
+  one's picture. They rest on Manual until a tap. Nothing cycles by itself: Gerry chose that.
 - `static/screenshots/<lang>/`, `og.<lang>.jpg`, `rescue.mp4` and `rescue.jpg` are built
   by `scripts/shots.py` from the app's raw 4.0 captures in `~/Developer/AEDSim.screenshots`:
   the app's own screens with no backdrop or caption. The page draws the phone around
