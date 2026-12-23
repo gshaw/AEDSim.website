@@ -6,6 +6,8 @@ if (player) {
 
   // The browser's own controls are laid out for square corners, and the phone's round ones cut them off.
   video.controls = false;
+  // The button has the movie's name. VoiceOver would read it twice.
+  video.setAttribute('aria-hidden', 'true');
   button.hidden = false;
   button.addEventListener('click', () => { if (video.paused) video.play().catch(show); else video.pause(); });
   video.addEventListener('play', show);
