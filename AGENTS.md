@@ -26,7 +26,7 @@ mise run deploy    # guard, check, push, wait for the build, verify
 mise run verify    # curl the live site
 mise run deploy-status  # is main live?
 mise run privacy   # rebuild content/privacy.md from the app repo's policy
-mise run shots     # rebuild the screenshots, link previews, movie and tick from the app
+mise run shots     # rebuild the screenshots, link previews, movies and tick from the app
 ```
 
 **The dev URL is `https://as.dev.gshaw.ca`**, on the Mac and the phone over the tailnet.
@@ -96,16 +96,19 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   and loops it, so a tap must find the tick already loaded.
 - The mode pills need no script: they are radio buttons, and `:has()` shows the checked
   one's picture. They rest on Manual until a tap. Nothing cycles by itself: Gerry chose that.
-- `static/screenshots/<lang>/`, `og.<lang>.jpg`, `rescue.mp4` and `rescue.jpg` are built
+- `static/screenshots/<lang>/`, with the movie and its poster, and `og.<lang>.jpg` are built
   by `scripts/shots.py` from the app's raw 4.0 captures in `~/Developer/AEDSim.screenshots`:
   the app's own screens with no backdrop or caption. The page draws the phone around
   them in CSS and writes the captions as text. Keep the app's own look: no redrawn
   device faces, and never the Desert background, which 4.0 removed.
-- The movie is the recorded rescue, `raw/rescues/en.mp4`, at the phone's full height, with
-  the sound of the store's `en-US/preview.mp4`. The store's movie crops the screen to make
-  room for its caption. `MOVIE_CUTS` in `scripts/shots.py` holds the store's cuts, and the
-  script stops when its movie and the store's differ: after a new recording, take the cuts
-  from the AEDSim repo's `AppStore/media/movie.sh` again.
+- Each language has its own movie, in its own voice: Gerry wants the page to show the 18
+  languages, not claim them. It is the recorded rescue, `raw/rescues/<lang>.mp4`, at the
+  phone's full height, where the store's movie crops the screen to make room for a caption.
+  English keeps the cuts and the sound of the store's `en-US/preview.mp4`, which Gerry
+  approved. For the others the script runs `AppStore/media/movie.sh` from the AEDSim repo's
+  `origin/main` and takes its cuts and its sound. It stops when a movie and the store's
+  differ. `movieNote` in `i18n/` gives the length: 28 seconds in English, and 29 to 30 in the
+  others.
 - Six captures are the store's, listed in the AEDSim repo's `Docs/build-pipeline.md`.
   `automatic` and `timer` are this site's, for the mode pills, shot the same way as the
   store's `manual` on an iPhone 18 Pro Max, with `-remoteDemoStep analyze -mode automatic`

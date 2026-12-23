@@ -39,7 +39,7 @@ fi
 scripts/privacy.sh | diff content/privacy.md - && echo "Privacy page matches the AEDSim repo"
 """
 
-# The screenshots, link previews and movie, from the app's 4.0 captures. See scripts/shots.py.
+# The screenshots, link previews and movies, from the app's 4.0 captures. See scripts/shots.py.
 [tasks.shots]
 run = "uv run -q --with pillow python -I scripts/shots.py"
 

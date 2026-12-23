@@ -17,7 +17,7 @@ heroAlt = "AED Sim iPhonessa: oranssi tausta, jossa on vihreä virtapainike, ja 
 movieTitle = "Käynnistyksestä iskuun ja elvytykseen"
 movieText = "Entisen ensihoitajan tekemä AED Sim puhuu, piippaa ja syttyy kuin oikea defibrillaattori."
 movieMore = "Puheohjeet, painikkeiden naksahdukset, äänet, valot ja taustavalaistu näyttö. Itsetesti käynnistyksessä, kuten oikeissa AED-laitteissa."
-movieNote = "Elvytystilanne 28 sekunnissa. Laita ääni päälle. Videossa AED puhuu englantia."
+movieNote = "Elvytystilanne 30 sekunnissa. Laita ääni päälle."
 movieLabel = "Video: elvytystilanne AED Simissä, käynnistyksestä iskuun ja elvytykseen"
 
 metronomeTitle = "Elvytysmetronomi pitää tahdin"
