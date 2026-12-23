@@ -4,8 +4,9 @@ The captures are the app's own screens with no backdrop or caption, a folder per
 language. The site draws the phone around them in CSS and writes the captions as text.
 """
 
-# cspell:ignore LANCZOS libx movflags atrim afade asetpts STARTPTS fflags bitexact -- Pillow's resampling filter and ffmpeg's options
+# cspell:ignore LANCZOS libx movflags atrim afade asetpts STARTPTS fflags bitexact setpts psnr lavfi -- Pillow's resampling filter and ffmpeg's options
 
+import io
 import os
 import re
 import subprocess
@@ -23,8 +24,13 @@ PHONE = ["shock", "cpr", "remote", "aed", "foreign", "manual", "automatic", "tim
 WIDTH = 660
 # The band of the iPad's screen that holds the AED's name, display and keys, at 1200 x 630.
 OG_BOX = (0, 800, 2064, 1884)
-# The movie's first 430 rows are the store's caption band, in English.
-MOVIE_CROP = "886:1490:0:430"
+# The store's movie is the recorded rescue cut at these times, 886 wide, less its top 112
+# rows and with a caption band over its first 430. The times are movie.sh's in the AEDSim
+# repo, measured on this recording.
+MOVIE_CUTS = [(2.30, 6.50), (8.20, 11.20), (16.45, 19.95), (24.85, 26.60), (33.60, 37.00), (38.30, 39.40), (39.40, 50.45)]
+SAME_ROWS = "[0:v]scale=886:-2,crop=886:1490:0:112[site];[1:v]crop=886:1490:0:430[store];[site][store]psnr=stats_file=-"
+# Cut alike, every frame scores 35. Three frames out, the worst scores 27.
+MATCH = 32
 POSTER_AT = "15"
 # The app's 100 BPM recording has a tick every 26,460 samples. Its third starts at this
 # sample and is silent 240 ms later.
@@ -87,19 +93,28 @@ def link_preview(language):
 
 
 def movie():
-    source = SOURCE / "en-US/preview.mp4"
-    crop = f"crop={MOVIE_CROP}"
+    recording = SOURCE / "raw/rescues/en.mp4"
+    store = SOURCE / "en-US/preview.mp4"
+    out = SITE / "static/rescue.mp4"
     quiet = ["ffmpeg", "-v", "error", "-y"]
+    cuts = range(len(MOVIE_CUTS))
+    graph = f"[0:v]fps=30,scale={WIDTH}:-2:flags=lanczos,split={len(MOVIE_CUTS)}" + "".join(f"[s{i}]" for i in cuts) + ";"
+    graph += "".join(f"[s{i}]trim={start}:{end},setpts=PTS-STARTPTS[c{i}];" for i, (start, end) in enumerate(MOVIE_CUTS))
+    graph += "".join(f"[c{i}]" for i in cuts) + f"concat=n={len(MOVIE_CUTS)},fps=30[v]"
     subprocess.run(
-        [*quiet, "-i", source, "-vf", f"{crop},scale=708:-2", "-c:v", "libx264", "-crf", "24", "-preset", "slow"]
-        + ["-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", SITE / "static/rescue.mp4"],
+        [*quiet, "-i", recording, "-i", store, "-filter_complex", graph, "-map", "[v]", "-map", "1:a"]
+        + ["-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+        + ["-c:a", "aac", "-b:a", "96k", "-shortest", out],
         check=True,
     )
-    subprocess.run(
-        [*quiet, "-ss", POSTER_AT, "-i", source, "-frames:v", "1", "-vf", f"{crop},scale=708:-2", "-q:v", "3"]
-        + [SITE / "static/rescue.jpg"],
-        check=True,
-    )
+    frame = [*quiet, "-ss", POSTER_AT, "-i", out, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"]
+    poster = Image.open(io.BytesIO(subprocess.run(frame, capture_output=True, check=True).stdout))
+    # ffmpeg's own JPEG has a duller orange than the movie it comes from.
+    poster.convert("RGB").save(SITE / "static/rescue.jpg", "JPEG", quality=88, optimize=True)
+    compare = ["ffmpeg", "-v", "error", "-i", out, "-i", store, "-lavfi", SAME_ROWS, "-f", "null", "-"]
+    scores = re.findall(r"psnr_avg:([\d.]+)", subprocess.run(compare, capture_output=True, text=True, check=True).stdout)
+    if not scores or min(map(float, scores)) < MATCH:
+        sys.exit("The movie is not cut as the store's: measure MOVIE_CUTS again")
 
 
 def tick():

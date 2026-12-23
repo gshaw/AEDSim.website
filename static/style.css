@@ -76,7 +76,6 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
 /* A phone drawn around the app's own screen, in the proportions the store's screenshots use. */
 .iphone, .movie video { --w: min(280px, 72vw); display: block; width: var(--w); max-width: none; margin: 0 auto; background: var(--bezel); border: calc(var(--w) * .03) solid var(--bezel); border-radius: calc(var(--w) * .162); box-shadow: 0 0 0 1.5px var(--rim), var(--shadow); }
 .movie { margin: 0; text-align: center; }
-.movie video { aspect-ratio: 708 / 1190; }
 .movie figcaption { max-width: 30ch; margin: 16px auto 0; font-size: .9rem; color: var(--soft); }
 .pair { --pw: min(230px, 54vw); position: relative; width: calc(var(--pw) * 1.5725); height: calc(var(--pw) * 2.45); margin: 0 auto; }
 .pair .iphone { --w: var(--pw); position: absolute; left: 0; top: 0; }

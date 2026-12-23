@@ -98,6 +98,11 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   the app's own screens with no backdrop or caption. The page draws the phone around
   them in CSS and writes the captions as text. Keep the app's own look: no redrawn
   device faces, and never the Desert background, which 4.0 removed.
+- The movie is the recorded rescue, `raw/rescues/en.mp4`, at the phone's full height, with
+  the sound of the store's `en-US/preview.mp4`. The store's movie crops the screen to make
+  room for its caption. `MOVIE_CUTS` in `scripts/shots.py` holds the store's cuts, and the
+  script stops when its movie and the store's differ: after a new recording, take the cuts
+  from the AEDSim repo's `AppStore/media/movie.sh` again.
 - Six captures are the store's, listed in the AEDSim repo's `Docs/build-pipeline.md`.
   `automatic` and `timer` are this site's, for the mode pills, shot the same way as the
   store's `manual` on an iPhone 18 Pro Max, with `-remoteDemoStep analyze -mode automatic`
