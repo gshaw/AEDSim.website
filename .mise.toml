@@ -67,14 +67,14 @@ run = """
 set -e
 curl -fsS https://aedsim.com/ | grep "<title>AED Sim" >/dev/null
 echo "aedsim.com is up"
-for pair in de:de ja:ja; do
-  lang=${pair%%:*}
-  curl -fsS "https://aedsim.com/$lang/" | grep "<html lang=\\\"${pair#*:}\\\">" >/dev/null
+langs=$(sed -nE 's/^\\[languages\\.([a-z-]+)\\]$/\\1/p' hugo.toml | grep -vx en)
+for lang in $langs; do
+  curl -fsS "https://aedsim.com/$lang/" | grep -i "<html lang=\\\"$lang\\\">" >/dev/null
   curl -fsS -o /dev/null "https://aedsim.com/$lang/support"
   curl -fsS -o /dev/null "https://aedsim.com/$lang/privacy"
   curl -fsS -o /dev/null "https://aedsim.com/screenshots/$lang/shock.webp"
 done
-echo "German and Japanese pages and screenshots are there"
+echo "$(echo "$langs" | wc -l | tr -d ' ') more languages' pages and screenshots are there"
 curl -fsS https://aedsim.com/.well-known/apple-app-site-association | grep '"/remote"' >/dev/null
 echo "The remote's link file is there"
 test "$(curl -s -o /dev/null -w '%{http_code}' https://aedsim.com/no-such-page/)" = 404

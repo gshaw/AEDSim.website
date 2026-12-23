@@ -9,8 +9,8 @@ ignorePaths:
   - "resources"
   - "tmp"
   # English only: the other languages are checked by reading them.
-  - "content/**/*.{de,ja}.md"
-  - "i18n/{de,ja}.toml"
+  - "content/*.*.md"
+  - "i18n/!(en).toml"
   - "content/devlog.md" # historical record, kept as written
 words:
   - devhost
@@ -20,3 +20,4 @@ words:
   - ogimage # front matter key for the Open Graph image
   - qrcode
   - xcprivacy # the app's privacy manifest, named in the privacy policy
+  - Português # the longest name in the language menu, named in the stylesheet and the mockups doc

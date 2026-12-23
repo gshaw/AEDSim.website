@@ -103,15 +103,17 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
 
 ## Languages
 
-The site is in English at `/`, German at `/de/` and Japanese at `/ja/`, with Hugo's
-multilingual mode. The app has 18 languages; the rest follow the same way:
+The site is in the app's 18 languages, with Hugo's multilingual mode: English at `/`,
+each other under the app's code in lowercase, such as `/de/`, `/pt-br/` and `/zh-hans/`.
+A language is:
 
-1. `[languages.<lang>]` in `hugo.toml`, with its label, description, `ogimage` and
-   Apple's badge name.
+1. `[languages.<lang>]` in `hugo.toml`, in the app's order, with its `locale` (the app's
+   code, such as `pt-BR`), label, description, `ogimage` and Apple's badge name. An
+   unknown badge name gets the English badge with a 200, so look at it: Norwegian is
+   `no-no`, not `nb-no`.
 2. `i18n/<lang>.toml` and each `content/<page>.<lang>.md`. `content/404.<lang>.md`
    needs `url: /<lang>/404.html`.
-3. `mise run shots` for its screenshots, and add it to `verify` in `.mise.toml` and to
-   cspell's ignored paths.
+3. `mise run shots` for its screenshots and link preview.
 
 The language menu lists each page's other languages, with no redirect by browser
 language. `mise run check` fails when a page or an i18n key is missing in a language
@@ -125,7 +127,12 @@ Remote stay in English, and no language says donate or tip. No native speaker ha
 checked any translation, so every translated page says it is a draft and that the
 English one counts. Never call a language reviewed.
 
-A Japanese heading's line breaks are placed by hand, as `\n` in its i18n string.
+A Japanese or Chinese heading's line breaks are placed by hand, as `\n` in its i18n
+string. A number and its currency sign are joined by a no-break space.
+
+In the AEDSim repo, Spanish reads `es-MX.json` (the same as `es-ES.json`), French
+`fr-FR.json`, Dutch `nl-NL.json` and Norwegian `no.json`, with `nb` for its strings and
+captions.
 
 Hugo doesn't run template code inside Markdown files: a loop over data goes in a
 shortcode in `layouts/_shortcodes/`. A link with spaces needs angle brackets:

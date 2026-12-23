@@ -22,7 +22,8 @@ page keeps loading its styles and images from the server until the round is shot
 - Light and dark: the site follows the reader's setting, and redline shoots in light. For
   a dark shot, pass the stylesheet's dark rules to `r.write` as `extra_css`, without
   their media query (below). Say the mode in each shot's title.
-- English and one other language. German has the longest words, Japanese the line breaks.
+- English and one other language. German and Finnish have the longest words, Japanese
+  and Chinese the line breaks, and Português (Brasil) the longest name in the menu.
 
 ## In `build.py`
 
@@ -48,8 +49,6 @@ r.write("b-home-de-dark", s, extra_css=dark())
 - A pin can't sit on an `<img>`: mark the heading or the block beside it.
 - redline's own sheet styles `.phone`, `.browser` and `.sheet`, and it loads after the
   site's. Keep those names out of `static/style.css`: the page's phones are `.iphone`.
-- The language menu has 3 languages. To show it at 18, fill its list from
-  `data/prompts.toml`, open the `details`, and say in the shot's lead that 15 are added.
 
 ## Cast
 

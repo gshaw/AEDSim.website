@@ -65,5 +65,5 @@ remotePitch = "Steuere den AED im Kurs von deinem Telefon aus. Entfernt auch den
 price = "{{ .Price }} US$"
 priceFine = "Kein Abo. Wenn du AED Sim vor Version 4 bezahlt hast, hast du „AED Sim unterstützen“ bereits."
 priceNote = "Preise in US-Dollar. Der App Store zeigt dir deinen."
-note = "Ich bin ehemaliger Notfallsanitäter und habe AED Sim entwickelt, damit ein HLW-Kurs kein Übungsgerät für 400 $ braucht. Der Simulator und alle Sprachen sind kostenlos und bleiben es. Deine Unterstützung ermöglicht es mir, weiter daran zu arbeiten."
+note = "Ich bin ehemaliger Notfallsanitäter und habe AED Sim entwickelt, damit ein HLW-Kurs kein Übungsgerät für 400 $ braucht. Der Simulator und alle Sprachen sind kostenlos und bleiben es. Deine Unterstützung ermöglicht es mir, weiter daran zu arbeiten."
 noteBy = "— Gerry"

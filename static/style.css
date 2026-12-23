@@ -36,21 +36,26 @@ h1, h2, h3 { line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(2.4rem, 6.4vw, 4rem); font-weight: 800; letter-spacing: -.025em; margin: 0 0 .35em; }
 h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 .5em; }
 h3 { font-size: 1.15rem; margin: 0 0 .3em; }
-:lang(ja) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.28; }
-/* Japanese breaks between phrases where the browser can, and never before a small kana. */
-:lang(ja) body { line-break: strict; }
-:lang(ja) :is(h1, h2, h3, .lead, .small, figcaption, .points p, .buys p) { word-break: auto-phrase; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.28; }
+/* Japanese and Chinese break between phrases where the browser can, and never before a
+   small kana or closing mark. Korean breaks only at its spaces. */
+:is(:lang(ja), :lang(zh)) body { line-break: strict; }
+:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, .lead, .small, figcaption, .points p, .buys p) { word-break: auto-phrase; }
+:lang(ko) body { word-break: keep-all; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 .small { font-size: .9rem; color: var(--soft); }
 .lead { font-size: 1.25rem; }
 
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
 .home .top, .hero, .price { background: var(--band); }
-.brand { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.brand { flex: none; display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
 .brand img { border-radius: 22.5%; }
 
-.languages { position: relative; font-size: .95rem; }
+.languages { position: relative; min-width: 0; font-size: .95rem; }
 .languages summary { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; list-style: none; white-space: nowrap; user-select: none; }
+/* The longest name, Português (Brasil), is cut short beside the brand on a 320-point screen. */
+.languages summary span { overflow: hidden; text-overflow: ellipsis; }
+.languages summary svg, .languages summary::after { flex: none; }
 .languages summary::-webkit-details-marker { display: none; }
 .languages summary::after { content: ""; width: 7px; height: 7px; margin-left: 3px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); }
 .languages[open] summary::after { transform: translateY(2px) rotate(-135deg); }
@@ -92,7 +97,7 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
 .prompts b { font-size: .85rem; font-weight: 600; }
 .prompts span { flex: 1; display: grid; place-items: center; min-height: 3.3em; padding: 6px 8px; background: var(--lcd); border: 1px solid #000; color: var(--ink); font: 600 .8rem/1.3 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; text-align: center; text-wrap: balance; }
 .prompts :lang(ko) { word-break: keep-all; }
-.prompts :lang(ja) { word-break: auto-phrase; }
+.prompts :is(:lang(ja), :lang(zh)) { word-break: auto-phrase; }
 @media (prefers-color-scheme: dark) {
   .prompts li { box-shadow: 0 0 0 1px var(--rule); }
 }
@@ -130,6 +135,9 @@ body > footer p { max-width: 64ch; margin: .8em auto 0; text-wrap: balance; }
   .languages ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .top .wrap { gap: 10px; }
+  .brand { gap: 10px; }
+  .languages summary { padding: 7px 12px; font-size: .9rem; }
   .hero .wrap, .feature { grid-template-columns: 1fr; gap: 36px; }
   .hero .wrap { padding-top: 16px; padding-bottom: 88px; }
   .feature { padding-top: 64px; }
