@@ -1,51 +1,59 @@
 const metronome = document.querySelector('.metronome');
 if (metronome) {
   const off = metronome.querySelector('input');
-  let context;
-  let tick;
-  let beat;
+  // An audio element, as the movie is. Web Audio is muted by an iPhone's silent switch and held back in other ways the movie's sound is not.
+  const audio = new Audio();
+  audio.loop = true;
+  const seconds = 120;
+  let wav;
 
-  const stop = () => {
-    beat?.stop();
-    beat = null;
-    metronome.classList.remove('playing');
-  };
-
-  const play = async (tempo) => {
-    stop();
-    if (!tempo) return;
-    context ??= new AudioContext();
-    // An iPhone's silent switch mutes Web Audio, though not a video, unless the page says this is playback.
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    context.resume();
-    tick ??= fetch(metronome.dataset.tick)
-      .then((reply) => (reply.ok ? reply.arrayBuffer() : Promise.reject(new Error(reply.status))))
-      .then((bytes) => context.decodeAudioData(bytes));
-    const sound = await tick;
-    stop();
-    if (Number(metronome.querySelector(':checked').value) !== tempo) return;
-    // One beat of the app's tick, looped: the audio clock keeps the tempo, where a timer would drift.
-    const length = Math.round((context.sampleRate * 60) / tempo);
-    const buffer = context.createBuffer(1, length, context.sampleRate);
-    buffer.copyToChannel(sound.getChannelData(0).subarray(0, length), 0);
-    beat = new AudioBufferSourceNode(context, { buffer, loop: true });
-    beat.connect(context.destination);
-    beat.start();
-    metronome.style.setProperty('--beat', `${60 / tempo}s`);
-    metronome.classList.add('playing');
+  // The app's tick at the tempo for two minutes, under the tick file's own 44-byte header. A whole number of beats, so the loop keeps time.
+  const clip = (tempo) => {
+    const rate = new DataView(wav).getUint32(24, true);
+    const out = new Uint8Array(44 + rate * seconds * 2);
+    out.set(new Uint8Array(wav, 0, 44));
+    const sizes = new DataView(out.buffer);
+    sizes.setUint32(4, out.length - 8, true);
+    sizes.setUint32(40, out.length - 44, true);
+    const tick = new Int16Array(wav, 44);
+    const beats = new Int16Array(out.buffer, 44);
+    for (let beat = 0; beat < (tempo * seconds) / 60; beat += 1) beats.set(tick, Math.round((beat * rate * 60) / tempo));
+    return URL.createObjectURL(new Blob([out], { type: 'audio/wav' }));
   };
 
   const silence = () => {
     off.checked = true;
-    stop();
+    audio.pause();
+    metronome.classList.remove('playing');
   };
 
   off.checked = true;
+  // Loaded before a tap, so the tap itself can start the sound: Safari refuses one that starts later.
+  fetch(metronome.dataset.tick)
+    .then((reply) => (reply.ok ? reply.arrayBuffer() : Promise.reject(new Error(reply.status))))
+    .then((bytes) => {
+      wav = bytes;
+    })
+    .catch(() => {});
   metronome.addEventListener('change', (event) => {
-    play(Number(event.target.value)).catch(() => {
-      tick = null;
+    const tempo = Number(event.target.value);
+    audio.pause();
+    metronome.classList.remove('playing');
+    URL.revokeObjectURL(audio.src);
+    if (!tempo) return;
+    if (!wav) {
       silence();
+      return;
+    }
+    audio.src = clip(tempo);
+    metronome.style.setProperty('--beat', `${60 / tempo}s`);
+    audio.play().catch(() => {
+      if (audio.paused) silence();
     });
+  });
+  audio.addEventListener('playing', () => metronome.classList.add('playing'));
+  audio.addEventListener('pause', () => {
+    if (audio.paused) silence();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) silence();

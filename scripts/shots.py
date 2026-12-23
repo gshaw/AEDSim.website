@@ -126,6 +126,9 @@ def tick():
             + ["-fflags", "+bitexact", "-map_metadata", "-1", SITE / "static/metronome.wav"],
             check=True,
         )
+    # site.js writes its two minutes of ticks under this file's header, and takes it to be 44 bytes.
+    if (SITE / "static/metronome.wav").read_bytes()[36:40] != b"data":
+        sys.exit("metronome.wav's header is not the plain 44 bytes site.js expects")
 
 
 def main():

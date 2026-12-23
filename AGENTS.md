@@ -90,7 +90,10 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   the app's: the orange background, the AED's dark panel and its display.
 - `static/site.js` does one thing, on the home page: the metronome's pills play
   `static/metronome.wav`, one tick cut from the app's own recording, at the app's three
-  tempos. Sound never starts by itself.
+  tempos. Sound never starts by itself. It plays through an audio element, as the movie
+  does, and not Web Audio: Gerry heard the movie and not a Web Audio beat, and an iPhone's
+  silent switch mutes Web Audio. The script builds two minutes of ticks as a WAV in memory
+  and loops it, so a tap must find the tick already loaded.
 - The mode pills need no script: they are radio buttons, and `:has()` shows the checked
   one's picture. They rest on Manual until a tap. Nothing cycles by itself: Gerry chose that.
 - `static/screenshots/<lang>/`, `og.<lang>.jpg`, `rescue.mp4` and `rescue.jpg` are built
