@@ -76,6 +76,16 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
 /* A phone drawn around the app's own screen, in the proportions the store's screenshots use. */
 .iphone, .movie video { --w: min(280px, 72vw); display: block; width: var(--w); max-width: none; margin: 0 auto; background: var(--bezel); border: calc(var(--w) * .03) solid var(--bezel); border-radius: calc(var(--w) * .162); box-shadow: 0 0 0 1.5px var(--rim), var(--shadow); }
 .movie { margin: 0; text-align: center; }
+.player { position: relative; width: fit-content; margin: 0 auto; }
+.player button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Between the Power key and the display, so the poster still shows what the AED says. */
+.player svg { position: absolute; top: 28.2%; left: 50%; width: 56px; height: 56px; padding: 13px; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 50%; background: rgb(0 0 0 / .72); color: #fff; transition: opacity .15s; }
+.player .pause, .player [aria-pressed="true"] .play { display: none; }
+.player [aria-pressed="true"] .pause { display: inline; }
+.player [aria-pressed="true"] svg { opacity: 0; }
+.player button:focus-visible { outline: none; }
+.player button:focus-visible svg { opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .player button:hover svg { opacity: 1; } }
 .movie figcaption { max-width: 30ch; margin: 16px auto 0; font-size: .9rem; color: var(--soft); text-wrap: balance; }
 .pair { --pw: min(230px, 54vw); position: relative; width: calc(var(--pw) * 1.5725); height: calc(var(--pw) * 2.45); margin: 0 auto; }
 .pair .iphone { --w: var(--pw); position: absolute; left: 0; top: 0; }

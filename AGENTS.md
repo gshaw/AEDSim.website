@@ -88,7 +88,10 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   the AEDSim repo's commits and pull requests in the same style, and say so. Checks skip it.
 - `static/style.css` is the look, light and dark by the reader's setting. Its colors are
   the app's: the orange background, the AED's dark panel and its display.
-- `static/site.js` does one thing, on the home page: the metronome's pills play
+- `static/site.js` does two things, on the home page. It swaps the browser's movie controls
+  for one play button: Safari's are laid out for square corners, and the phone's round ones
+  cut them off. A tap plays or pauses, and the poster comes back at the end. With no script
+  the browser's controls stay. And the metronome's pills play
   `static/metronome.wav`, one tick cut from the app's own recording, at the app's three
   tempos. Sound never starts by itself. It plays through an audio element, as the movie
   does, and not Web Audio: Gerry heard the movie and not a Web Audio beat, and an iPhone's

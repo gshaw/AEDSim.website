@@ -1,3 +1,19 @@
+const player = document.querySelector('.player');
+if (player) {
+  const video = player.querySelector('video');
+  const button = player.querySelector('button');
+  const show = () => button.setAttribute('aria-pressed', String(!video.paused));
+
+  // The browser's own controls are laid out for square corners, and the phone's round ones cut them off.
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener('click', () => { if (video.paused) video.play().catch(show); else video.pause(); });
+  video.addEventListener('play', show);
+  video.addEventListener('pause', show);
+  // Loading again brings the poster back.
+  video.addEventListener('ended', () => { video.load(); show(); });
+}
+
 const metronome = document.querySelector('.metronome');
 if (metronome) {
   const off = metronome.querySelector('input');
