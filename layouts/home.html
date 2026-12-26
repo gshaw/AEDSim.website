@@ -136,7 +136,9 @@
       </blockquote>
       <div class="get">
         {{ partial "badge.html" . }}
+        {{- if not site.Params.beta }}
         <img class="qr" loading="lazy" src="/qrcode.svg" width="120" height="120" alt="{{ T "qrAlt" }}">
+        {{- end }}
       </div>
     </div>
   </section>

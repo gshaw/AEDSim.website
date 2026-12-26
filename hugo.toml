@@ -19,6 +19,9 @@ icon = "/icon.png"
 ogimage = "/og.jpg"
 start_year = 2010
 appstore = "https://apps.apple.com/app/aed-sim/id359990739"
+# Until 4.0 is released, "Coming soon" and this TestFlight link stand in for the App Store
+# badge and the QR code. Delete this line on release and they come back.
+beta = "https://testflight.apple.com/join/C7yb5FRL"
 # Apple's name for the App Store badge in this language.
 badge = "en-us"
 # US dollars, as the App Store sells them in the United States.

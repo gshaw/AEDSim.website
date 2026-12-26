@@ -73,6 +73,9 @@ GitHub Actions runs `mise run -c check` on pushes and PRs. It doesn't block Clou
   footer. `layouts/_partials/head.html` has the meta and Open Graph tags; a page can
   override the description with `description:` and the preview image with `ogimage:` in
   front matter.
+- While `hugo.toml` has `beta`, every App Store badge is "Coming soon" with a Try the Beta
+  button, the QR code is hidden, and Support says it is for version 4. Delete that line the
+  day 4.0 is released.
 - `layouts/home.html` is the home page. Its words are in `i18n/<lang>.toml`, and
   `content/_index.md` holds only its title.
 - `content/`: `_index.md`, `support.md`, `privacy.md`, `remote.md`, `404.md`, each also

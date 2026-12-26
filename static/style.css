@@ -72,6 +72,11 @@ h3 { font-size: 1.15rem; margin: 0 0 .3em; }
 .pitch .small { margin: 1em 0 0; }
 .badge { display: inline-block; line-height: 0; border-radius: 10px; }
 .badge img { width: 180px; height: 60px; }
+.beta p { margin: 0; }
+.soon { font-weight: 700; }
+.button { display: inline-block; margin-top: .7em; padding: .6em 1.5em; background: var(--orange); border-radius: 999px; color: #1f2124; font-weight: 700; text-decoration: none; }
+.button:hover { filter: brightness(1.08); }
+.beta .small { max-width: 44ch; margin-top: .9em; text-wrap: balance; }
 
 /* A phone drawn around the app's own screen, in the proportions the store's screenshots use. */
 .iphone, .movie video { --w: min(280px, 72vw); display: block; width: var(--w); max-width: none; margin: 0 auto; background: var(--bezel); border: calc(var(--w) * .03) solid var(--bezel); border-radius: calc(var(--w) * .162); box-shadow: 0 0 0 1.5px var(--rim), var(--shadow); }
