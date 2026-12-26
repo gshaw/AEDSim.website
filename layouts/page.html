@@ -1,1 +1,9 @@
-{{ define "main" }}{{ .Content }}{{ end }}
+{{ define "main" }}
+<main class="prose">
+  <h1>{{ .Title }}</h1>
+  {{- if and site.Params.beta (eq .File.TranslationBaseName "support") }}
+  <p class="soon">{{ T "betaSupport" }} <a href="{{ site.Params.beta }}">{{ T "betaButton" }}</a></p>
+  {{- end }}
+  {{ .Content }}
+</main>
+{{ end }}

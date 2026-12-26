@@ -7,17 +7,182 @@ disableKinds = ["taxonomy", "term", "section", "rss", "sitemap", "robotstxt", "4
 # Pages at /privacy.html, the URLs they always had. Cloudflare serves them at /privacy,
 # which is the canonical URL.
 uglyURLs = true
+# English at /, each other language under its code. Every page but the devlog is in
+# every language: scripts/languages.sh fails the check otherwise.
+defaultContentLanguage = "en"
+# With uglyURLs, Hugo writes its redirect from /en/ to / at a broken path, and nothing links to /en/.
+disableDefaultLanguageRedirect = true
 
 [params]
-description = "An automated external defibrillator (AED) simulator for iPhone and iPad. No ads. Privacy respected."
+description = "Practice an AED rescue on your iPhone or iPad with a realistic automated external defibrillator simulator. Free, in 18 languages. No ads. No tracking."
 icon = "/icon.png"
+ogimage = "/og.jpg"
 start_year = 2010
+appstore = "https://apps.apple.com/app/aed-sim/id359990739"
+# Until 4.0 is released, "Coming soon" and this TestFlight link stand in for the App Store
+# badge and the QR code. Delete this line on release and they come back.
+beta = "https://testflight.apple.com/join/C7yb5FRL"
+# Apple's name for the App Store badge in this language.
+badge = "en-us"
+# US dollars, as the App Store sells them in the United States.
+price_support = 4.99
+price_remote = 24.99
 [params.author]
 name = "Gerry Shaw"
 email = "gerry_shaw@yahoo.com"
 url = "https://gshaw.ca"
 
 [markup.goldmark.renderer]
-unsafe = true    # raw HTML in Markdown: screenshots, video, App Store badge
+unsafe = true    # raw HTML in Markdown
 [markup.goldmark.extensions]
 linkify = false # bare URLs stay text, as they always have
+# In the app's order, which is the menu's. A language's code is the app's, in lowercase.
+[languages.en]
+locale = "en"
+label = "English"
+weight = 1
+# cspell:disable - the other languages' descriptions; cspell checks English only
+[languages.es]
+locale = "es"
+label = "Español"
+weight = 2
+[languages.es.params]
+description = "Practica un rescate con un DEA en tu iPhone o iPad, con un simulador realista de desfibrilador externo automatizado. Gratis y en 18 idiomas. Sin anuncios. Sin seguimiento."
+ogimage = "/og.es.jpg"
+badge = "es-es"
+[languages.fr]
+locale = "fr"
+label = "Français"
+weight = 3
+[languages.fr.params]
+description = "Entraînez-vous à un sauvetage avec un DAE sur votre iPhone ou iPad, grâce à un simulateur réaliste de défibrillateur automatisé externe. Gratuit, en 18 langues. Sans publicité. Sans suivi."
+ogimage = "/og.fr.jpg"
+badge = "fr-fr"
+[languages.de]
+locale = "de"
+label = "Deutsch"
+weight = 4
+[languages.de.params]
+description = "Übe eine Rettung mit dem AED auf deinem iPhone oder iPad, mit einem realistischen Simulator für automatisierte externe Defibrillatoren. Kostenlos, in 18 Sprachen. Keine Werbung. Kein Tracking."
+ogimage = "/og.de.jpg"
+badge = "de-de"
+[languages.it]
+locale = "it"
+label = "Italiano"
+weight = 5
+[languages.it.params]
+description = "Esercitati in un soccorso con il DAE su iPhone o iPad, con un simulatore realistico di defibrillatore automatico esterno. Gratis, in 18 lingue. Nessuna pubblicità. Nessun tracciamento."
+ogimage = "/og.it.jpg"
+badge = "it-it"
+[languages.pt-br]
+locale = "pt-BR"
+label = "Português (Brasil)"
+weight = 6
+[languages.pt-br.params]
+description = "Pratique um resgate com DEA no seu iPhone ou iPad, com um simulador realista de desfibrilador externo automático. Grátis, em 18 idiomas. Sem anúncios. Sem rastreamento."
+ogimage = "/og.pt-br.jpg"
+badge = "pt-br"
+[languages.nl]
+locale = "nl"
+label = "Nederlands"
+weight = 7
+[languages.nl.params]
+description = "Oefen een redding met een AED op je iPhone of iPad, met een realistische simulator van een automatische externe defibrillator. Gratis, in 18 talen. Geen advertenties. Geen tracking."
+ogimage = "/og.nl.jpg"
+badge = "nl-nl"
+[languages.ja]
+locale = "ja"
+label = "日本語"
+weight = 8
+[languages.ja.params]
+description = "iPhoneやiPadでAEDを使った救命を練習できる、リアルな自動体外式除細動器シミュレータ。無料、18言語対応。広告なし。トラッキングなし。"
+ogimage = "/og.ja.jpg"
+badge = "ja-jp"
+[languages.ko]
+locale = "ko"
+label = "한국어"
+weight = 9
+[languages.ko.params]
+description = "실제 같은 자동심장충격기 시뮬레이터로 iPhone이나 iPad에서 AED 구조를 연습하세요. 무료이며 18개 언어를 지원합니다. 광고 없음. 추적 없음."
+ogimage = "/og.ko.jpg"
+badge = "ko-kr"
+[languages.zh-hans]
+locale = "zh-Hans"
+label = "简体中文"
+weight = 10
+[languages.zh-hans.params]
+description = "用逼真的自动体外除颤器模拟器，在 iPhone 或 iPad 上练习使用 AED 施救。免费，支持 18 种语言。无广告。无跟踪。"
+ogimage = "/og.zh-hans.jpg"
+badge = "zh-cn"
+[languages.zh-hant]
+locale = "zh-Hant"
+label = "繁體中文"
+weight = 11
+[languages.zh-hant.params]
+description = "用逼真的自動體外心臟電擊去顫器模擬器，在 iPhone 或 iPad 上練習使用 AED 施救。免費，支援 18 種語言。無廣告。無追蹤。"
+ogimage = "/og.zh-hant.jpg"
+badge = "zh-tw"
+[languages.el]
+locale = "el"
+label = "Ελληνικά"
+weight = 12
+[languages.el.params]
+description = "Εξασκηθείτε σε μια διάσωση με απινιδωτή στο iPhone ή το iPad σας, με έναν ρεαλιστικό προσομοιωτή αυτόματου εξωτερικού απινιδωτή. Δωρεάν, σε 18 γλώσσες. Χωρίς διαφημίσεις. Χωρίς παρακολούθηση."
+ogimage = "/og.el.jpg"
+badge = "el-gr"
+[languages.pl]
+locale = "pl"
+label = "Polski"
+weight = 13
+[languages.pl.params]
+description = "Przećwicz akcję ratunkową z AED na iPhonie lub iPadzie w realistycznym symulatorze automatycznego defibrylatora zewnętrznego. Bezpłatnie, w 18 językach. Bez reklam. Bez śledzenia."
+ogimage = "/og.pl.jpg"
+badge = "pl-pl"
+[languages.sv]
+locale = "sv"
+label = "Svenska"
+weight = 14
+[languages.sv.params]
+description = "Öva på en räddningsinsats med AED på din iPhone eller iPad, med en realistisk simulator för automatisk extern defibrillator. Gratis, på 18 språk. Ingen reklam. Ingen spårning."
+ogimage = "/og.sv.jpg"
+badge = "sv-se"
+[languages.da]
+locale = "da"
+label = "Dansk"
+weight = 15
+[languages.da.params]
+description = "Øv en redning med AED på din iPhone eller iPad, med en realistisk simulator til automatisk ekstern defibrillator. Gratis, på 18 sprog. Ingen reklamer. Ingen sporing."
+ogimage = "/og.da.jpg"
+badge = "da-dk"
+[languages.nb]
+locale = "nb"
+label = "Norsk"
+weight = 16
+[languages.nb.params]
+description = "Øv på en redningsaksjon med AED på iPhone eller iPad, med en realistisk simulator for automatisk ekstern defibrillator. Gratis, på 18 språk. Ingen reklame. Ingen sporing."
+ogimage = "/og.nb.jpg"
+badge = "no-no"
+[languages.fi]
+locale = "fi"
+label = "Suomi"
+weight = 17
+[languages.fi.params]
+description = "Harjoittele pelastamista AED-laitteella iPhonessa tai iPadissa todentuntuisella automaattisen ulkoisen defibrillaattorin simulaattorilla. Ilmainen, 18 kielellä. Ei mainoksia. Ei seurantaa."
+ogimage = "/og.fi.jpg"
+badge = "fi-fi"
+[languages.tr]
+locale = "tr"
+label = "Türkçe"
+weight = 18
+[languages.tr.params]
+description = "iPhone veya iPad’inizde OED ile kurtarma alıştırması yapın: gerçekçi bir otomatik eksternal defibrilatör simülatörü. Ücretsiz, 18 dilde. Reklam yok. İzleme yok."
+ogimage = "/og.tr.jpg"
+badge = "tr-tr"
+# cspell:enable
+
+# Cloudflare has browsers ask again each time. Hugo's own server says nothing, and Safari then
+# runs an old script with a new page.
+[[server.headers]]
+for = "/**"
+[server.headers.values]
+Cache-Control = "no-cache"

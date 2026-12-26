@@ -4,6 +4,104 @@ title: AED Sim Developer Log
 
 These are my unedited notes I've kept while creating the latest version of AED Sim. They contain spelling mistakes and grammar errors. I'm posting them to help give people an idea of what goes into to building apps as the process for non-developers is quite opaque.
 
+## 2026: version 4
+
+These entries were written up afterwards from the commit history.
+
+Dec 22
+
+- [x] The AED speaks and shows 18 languages. The prompts are worded from published AED manuals, using the wording two or more makers share, instead of translating my English.
+- [x] No native speaker has checked any of it. There is no way I'm getting native speakers for 17 languages, so they ship as drafts and the app asks. After the second rescue in a language it asks once if the AED sounds right, and Settings has Suggest a Better Translation. A fix is an email the app fills in. Still no server and nothing collected.
+- [x] The Japanese voice read "AED" as some other word. It gets the letters spelled out by sound now.
+- [x] Decided against a Mac app. The remote works well and I'm not convinced a Mac app is needed. An instructor stands beside the manikin, so the remote belongs on a phone, and an iPhone or iPad can already show the AED on a projector.
+- [x] Dropped the idea of "motion detected" using the phone's own sensors. The remote's Patient Moved does the job on purpose. A sensor could go off by accident.
+- [x] App Store description and release notes in 18 languages
+- [x] Renamed the $4.99 purchase from Buy AED Sim to Support AED Sim. The app is free now and AED Sim is its name, so buying it was confusing. Also says up front that it was made by a former paramedic.
+- [x] New App Store screenshots and demo movie in every language. One layout, captions translated, and the labels come from the app's own strings.
+- [x] New aedsim.com for version 4. Light and dark, 18 languages, and the metronome on the page actually plays.
+
+Dec 21
+
+- [x] Compared the phone's own voice against recorded voices from a text to speech service, every prompt in 18 languages. The phone's plain default voice sounds more like an AED. No recordings.
+- [x] The AED picks the best voice installed for its language each time the app comes to the front, so a better voice downloaded in Settings speaks from the next prompt.
+- [x] Collected what real AEDs say in 17 languages from their published manuals, at least two makers for each.
+- [x] Settings lines up with Analyze and Power lines up with Shock on every device. The iPad turns sideways.
+- [x] That change made the layout feel a bit lopsided on my iPhone. All the spare space landed under the panel. Fixed the same day.
+- [x] Removed the Xcode Cloud setup. It was never turned on for the app so it triggered nothing.
+
+Dec 19
+
+- [x] Scanning the AED's code with the Camera opened the app but didn't pair. The Camera hands the link over in a way the app wasn't listening for.
+- [x] Pair with one tap. Open the Instructor Remote page on the AED and the other phone lists it by name. Every AED gets a made up two word name like Blue Heron, so you can tell them apart in a room full of them. The Camera scan still works.
+- [x] Considered a typed code, a server to do the pairing and a scanner inside the app. A server needs internet and would hold the keys. When in doubt, leave it out.
+
+Dec 17
+
+- [x] Instructor Remote. A second iPhone runs the AED while you teach: pads on and off, patient moved, Shock or No Shock for the next analysis, CPR coaching, skip to analysis, pause, restart and power off. The list comes from what the remotes of real AED trainers do.
+- [x] The two phones talk to each other directly. No internet and no shared Wi-Fi needed. The link is encrypted with a key only that AED has, so a student's phone can't drive it.
+- [x] Pairing is one scan. The AED shows a code, the iPhone's Camera scans it, and the app opens as that AED's remote. That is why the code points at aedsim.com/remote.
+- [x] With a remote connected the AED waits at Attach Pads until the instructor taps Pads On.
+- [x] The first 3 classes with the remote are free, then it asks you to buy it. The AED itself never locks, and if the app can't tell what you own it doesn't lock the remote either.
+- [x] Shorter purchase IDs. The old ones still had iDefibrillate in them. Nobody had bought either yet so nothing lost.
+
+Dec 16
+
+- [x] Looked at two bigger redesigns of the AED and rejected both. Keeping the original look, with one change I like: the display is dark when the AED is off and the backlight fades up at power on.
+- [x] Long words take another line before they shrink. German and Greek don't fit where English does.
+- [x] The AED follows the phone's text size, and is drawn larger on an iPad.
+- [x] Asks for an App Store rating after the third completed rescue, once per version.
+- [x] Version 4 will be free, with two one-time purchases and no subscription. The simulator and every language stay free. Free is for reach. The lock is on the remote, never on the AED.
+- [x] A badge under the AED and a buy sheet. The badge is the only ask to buy. Everyone who paid for the app before never sees it.
+- [x] Settings is one screen. Custom prompts, the voice picker, the About screen and yesterday's welcome sheet are gone. Fewer settings and strings to carry into every language. One Language row picks what the AED says and the best voice for it.
+- [x] The self-test always runs. Real AEDs test themselves at every power on and it takes about two seconds.
+- [x] Blue and Silver backgrounds
+- [x] Picked the 18 languages, all ones iOS has a voice for.
+- [x] Machine translated French, German and Greek for testing. Greek is the long word and non-Latin test.
+
+Dec 15
+
+- [x] Cut custom sounds, metronomes and backgrounds loaded from Files.
+- [x] Regrouped Settings. Load Defaults asks before replacing your prompts.
+- [x] Scenario rows read Analysis 1 to 6 with Shock or No Shock, and say what happens after the sixth.
+- [x] Fixed the broken Settings sheet, and the app runs on the Mac again.
+- [x] Bumped the version to 4.0.0. TestFlight won't take new builds for a version that is already released.
+- [x] TestFlight builds are made by hand now, for me only.
+- [x] Self-test at power on, as real AEDs do. The lights come on in turn, a chirp, then Unit OK.
+- [x] Restart the haptic engine after the system resets it. Likely why a shock sometimes didn't vibrate.
+- [x] Welcome sheet on a fresh install, and a voice picker that recommends the better voices.
+
+Nov 21
+
+- [x] Ran out of GitHub Actions minutes, so the lint checks moved to my Mac mini too.
+
+Nov 17
+
+- [x] The tests run on every push, on my Mac mini.
+
+Aug 28
+
+- [x] Merged the last of the cleanup.
+
+Aug 24
+
+- [x] Rewrote how the app holds its state. This also fixes the Mac crash from 2023, since every sheet now gets what it needs from above.
+- [x] One timer that can be cancelled, so a stale timer can never fire into the next state.
+- [x] Found the real bug behind a hack from 2023. The old code rebuilt the speech synthesizer every time it stopped talking, with a WTF comment beside it. It was reacting to "finished" messages for speech it had already given up on.
+- [x] The AED is now a pure function: a state and an event go in, the next state and a list of effects come out. Before, state changes only ran while the main screen was showing.
+- [x] First tests. 18 of them, including a full rescue in each mode.
+- [x] One type per file, previews of every AED state, and the lint warnings from 47 down to zero.
+
+Aug 23
+
+- [x] First commits in three years.
+- [x] Same tooling as my other apps: pinned tools, a formatter, a linter, a spell checker and CI.
+- [x] iOS 18 and later
+- [x] Dev builds show their branch and commit in the About screen.
+- [x] Privacy manifest: no tracking and no data collected.
+- [x] Wrote down the architecture, the localization plan and how to test it before changing anything big.
+
+## 2023: version 3
+
 Jun 8
 
 - [x] 3.0.0 version released 🥰🎉 (need to fix some typos in the App Store description 🤦‍♂️)

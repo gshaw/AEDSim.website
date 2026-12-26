@@ -1,6 +1,7 @@
 ignores:
   - "public/**"
   - "resources/**"
+  - "tmp/**" # scratch: mockup rounds
   - ".claude/**"
   - "CLAUDE.md" # import shim (@AGENTS.md), not prose
   - "content/devlog.md" # historical record, kept as written

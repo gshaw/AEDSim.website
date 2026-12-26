@@ -1,0 +1,4 @@
+{{- /* Cloudflare serves /de/privacy.html at /de/privacy, the URL to link to. Hugo's own server doesn't, so there the link keeps its .html. */}}
+{{- $href := .RelPermalink | strings.TrimSuffix "index.html" }}
+{{- if not hugo.IsServer }}{{ $href = $href | strings.TrimSuffix ".html" }}{{ end }}
+{{- return $href -}}

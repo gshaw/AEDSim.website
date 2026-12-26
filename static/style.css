@@ -1,0 +1,202 @@
+/* The app's own colors: its orange background, the AED's dark panel and its display. */
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --band: #f3f1ec;
+  --text: #1f2124;
+  --soft: #55595f;
+  --rule: #dcd8cf;
+  --orange: #f2a32a;
+  --panel: #1f2124;
+  --lcd: #a3ae98;
+  --ink: #131b11;
+  --rim: #4a4d53;
+  --bezel: #0a0a0c;
+  --shadow: 0 24px 48px rgba(31, 33, 36, .3);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151619;
+    --band: #1f2124;
+    --text: #f2f2ef;
+    --soft: #b3b7bd;
+    --rule: #383b41;
+    --shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.55 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+:lang(en) body { hyphens: manual; }
+img, video { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.4rem, 6.4vw, 4rem); font-weight: 800; letter-spacing: -.025em; margin: 0 0 .35em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 .5em; }
+h3 { font-size: 1.15rem; margin: 0 0 .3em; }
+:is(:lang(ja), :lang(zh), :lang(ko)) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.28; }
+/* Japanese and Chinese break between phrases where the browser can, and never before a
+   small kana or closing mark. Korean breaks only at its spaces. */
+:is(:lang(ja), :lang(zh)) body { line-break: strict; }
+:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, .lead, .small, figcaption, .points p, .buys p) { word-break: auto-phrase; }
+:lang(ko) body { word-break: keep-all; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.small { font-size: .9rem; color: var(--soft); }
+.lead { font-size: 1.25rem; }
+
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.home .top, .hero, .price { background: var(--band); }
+.brand { flex: none; display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.brand img { border-radius: 22.5%; }
+
+.languages { position: relative; min-width: 0; font-size: .95rem; }
+.languages summary { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; list-style: none; white-space: nowrap; user-select: none; }
+/* The longest name, Português (Brasil), is cut short beside the brand on a 320-point screen. */
+.languages summary span { overflow: hidden; text-overflow: ellipsis; }
+.languages summary svg, .languages summary::after { flex: none; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after { content: ""; width: 7px; height: 7px; margin-left: 3px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); }
+.languages[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.languages ul { position: absolute; z-index: 2; right: 0; top: calc(100% + 8px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 8px; list-style: none; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: var(--shadow); }
+.languages a { display: block; padding: 8px 12px; border-radius: 10px; text-decoration: none; }
+.languages a:hover, .languages a[aria-current] { background: var(--band); }
+.languages a[aria-current] { font-weight: 700; }
+
+/* The heart trace of the store's screenshots, with its baseline on the hero's bottom edge. */
+.hero { position: relative; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 80px; background: url(/trace.svg) repeat-x 50% 0 / 200px 80px; pointer-events: none; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 104px; }
+.hero .lead { max-width: 30ch; margin: 0 0 1.2em; }
+.pitch .small { margin: 1em 0 0; }
+.badge { display: inline-block; line-height: 0; border-radius: 10px; }
+.badge img { width: 180px; height: 60px; }
+.beta p { margin: 0; }
+.soon { font-weight: 700; }
+.button { display: inline-block; margin-top: .7em; padding: .6em 1.5em; background: var(--orange); border-radius: 999px; color: #1f2124; font-weight: 700; text-decoration: none; }
+.button:hover { filter: brightness(1.08); }
+.beta .small { max-width: 44ch; margin-top: .9em; text-wrap: balance; }
+
+/* A phone drawn around the app's own screen, in the proportions the store's screenshots use. */
+.iphone, .movie video { --w: min(280px, 72vw); display: block; width: var(--w); max-width: none; margin: 0 auto; background: var(--bezel); border: calc(var(--w) * .03) solid var(--bezel); border-radius: calc(var(--w) * .162); box-shadow: 0 0 0 1.5px var(--rim), var(--shadow); }
+.movie { margin: 0; text-align: center; }
+.player { position: relative; width: fit-content; margin: 0 auto; }
+.player button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Between the Power key and the display, so the poster still shows what the AED says. */
+.player svg { position: absolute; top: 28.2%; left: 50%; width: 56px; height: 56px; padding: 13px; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 50%; background: rgb(0 0 0 / .72); color: #fff; transition: opacity .15s; }
+.player .pause, .player [aria-pressed="true"] .play { display: none; }
+.player [aria-pressed="true"] .pause { display: inline; }
+.player [aria-pressed="true"] svg { opacity: 0; }
+.player button:focus-visible { outline: none; }
+.player button:focus-visible svg { opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .player button:hover svg { opacity: 1; } }
+.movie figcaption { max-width: 30ch; margin: 16px auto 0; font-size: .9rem; color: var(--soft); text-wrap: balance; }
+.pair { --pw: min(230px, 54vw); position: relative; width: calc(var(--pw) * 1.5725); height: calc(var(--pw) * 2.45); margin: 0 auto; }
+.pair .iphone { --w: var(--pw); position: absolute; left: 0; top: 0; }
+.pair .back { --w: calc(var(--pw) * .86); left: calc(var(--pw) * .7125); top: calc(var(--pw) * .6375); }
+
+.feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; padding-top: 96px; }
+.flip { grid-template-columns: 1.25fr 1fr; }
+.flip > :first-child { order: 2; }
+.feature p { max-width: 46ch; color: var(--soft); }
+.feature strong { color: var(--text); }
+
+/* A row of radio buttons drawn as pills. The input lies over its pill, so the pill is what is tapped. */
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 1.1em; font-size: .95rem; font-weight: 700; }
+.pills label { position: relative; }
+.pills input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pills input + span { display: block; padding: .32em .95em; border: 1.5px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+.pills input:hover + span { border-color: var(--soft); }
+.pills input:checked + span { background: var(--orange); border-color: var(--orange); color: #1f2124; }
+.pills input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* The metronome's pills are the app's own choices. While one plays, the speaker lights and the pill beats in time. */
+.metronome svg { flex: none; color: var(--soft); }
+.metronome.playing svg { color: var(--orange); }
+@keyframes beat { from { transform: scale(1.1); } 40%, to { transform: none; } }
+/* Without script nothing can play: the three tempos, and no Off. */
+@media (scripting: none) {
+  .metronome { pointer-events: none; }
+  .metronome svg, .metronome label:first-of-type { display: none; }
+}
+
+/* One picture and one line per mode, stacked in one cell so nothing moves when the mode changes.
+   Manual shows where :has() is missing. */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; margin-top: 0; margin-bottom: 0; }
+.pills + .swap { margin: 1em 0; }
+.swap > :not([data-mode="manual"]) { opacity: 0; visibility: hidden; }
+.modes:has(:checked:not([value="manual"])) [data-mode="manual"] { opacity: 0; visibility: hidden; }
+.modes:has([value="automatic"]:checked) [data-mode="automatic"] { opacity: 1; visibility: visible; }
+.modes:has([value="timer"]:checked) [data-mode="timer"] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .metronome.playing :checked + span { animation: beat var(--beat) infinite; }
+  .swap > * { transition: opacity .3s, visibility .3s; }
+}
+
+/* Each language as a small AED: its name on the panel, its Push Shock on the display. */
+.prompts { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; margin: 56px 0 0; padding: 0; list-style: none; hyphens: manual; }
+.prompts li { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--panel); border-radius: 8px; color: #fff; }
+.prompts b { font-size: .85rem; font-weight: 600; }
+.prompts span { flex: 1; display: grid; place-items: center; min-height: 3.3em; padding: 6px 8px; background: var(--lcd); border: 1px solid #000; color: var(--ink); font: 600 .8rem/1.3 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; text-align: center; text-wrap: balance; }
+.prompts :lang(ko) { word-break: keep-all; }
+/* Safari has no auto-phrase, and would keep the Korean page's keep-all. */
+.prompts :is(:lang(ja), :lang(zh)) { word-break: normal; word-break: auto-phrase; }
+@media (prefers-color-scheme: dark) {
+  .prompts li { box-shadow: 0 0 0 1px var(--rule); }
+}
+
+.reviews { padding-top: 96px; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; hyphens: manual; }
+.quotes figure { display: flex; flex-direction: column; margin: 0; padding: 22px 24px; background: var(--band); border-radius: 18px; }
+.quotes blockquote { flex: 1; max-width: none; margin: .5em 0 .7em; padding: 0; border: 0; }
+.quotes figcaption { font-size: .9rem; color: var(--soft); }
+.stars { color: var(--orange); font-size: 1.15rem; line-height: 1; letter-spacing: .1em; }
+
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; padding-top: 96px; }
+.points p { margin: 0; font-size: 1rem; color: var(--soft); }
+
+.price { margin-top: 96px; padding: 72px 0; text-align: center; }
+.price .lead { max-width: 44ch; margin: 0 auto 1.6em; }
+.buys { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 720px; margin: 0 auto; text-align: left; }
+.buys > div { padding: 22px 24px; background: var(--bg); border: 1px solid var(--rule); border-radius: 18px; }
+.buys p { margin: .4em 0 0; font-size: 1rem; color: var(--soft); }
+.buys .cost { margin: .1em 0 .3em; font-size: 1.6rem; font-weight: 800; color: var(--text); }
+.price .small { max-width: 56ch; margin: 1.4em auto 0; }
+blockquote { max-width: 56ch; margin: 2.2em auto 0; padding: 0 0 0 18px; border-left: 4px solid var(--orange); text-align: left; }
+blockquote p { margin: 0; }
+blockquote footer { margin-top: .4em; color: var(--soft); }
+.get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; margin-top: 2.4em; }
+.qr { border-radius: 10px; }
+
+.prose { max-width: 720px; margin: 0 auto; padding: 24px 24px 72px; overflow-wrap: break-word; }
+.prose h1 { font-size: clamp(2rem, 5vw, 2.6rem); margin: .4em 0 .6em; }
+.prose h2 { font-size: 1.35rem; letter-spacing: -.01em; margin: 1.9em 0 .4em; }
+.prose li { margin: .3em 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; }
+.prose ul:has(> li > input[type="checkbox"]) { padding-left: 0; }
+.prose input[type="checkbox"] { accent-color: var(--orange); }
+.prose .badge { margin-top: .4em; }
+
+body > footer { padding: 32px 24px 40px; border-top: 1px solid var(--rule); text-align: center; font-size: .92rem; color: var(--soft); }
+body > footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; color: var(--text); }
+body > footer p { max-width: 64ch; margin: .8em auto 0; text-wrap: balance; }
+
+@media (min-width: 761px) {
+  .languages ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .top .wrap { gap: 10px; }
+  .brand { gap: 10px; }
+  .languages summary { padding: 7px 12px; font-size: .9rem; }
+  .pills { gap: 6px; }
+  .pills input + span { padding: .32em .8em; }
+  .hero .wrap, .feature { grid-template-columns: 1fr; gap: 36px; }
+  .hero .wrap { padding-top: 16px; padding-bottom: 88px; }
+  .feature { padding-top: 64px; }
+  .feature > :first-child { order: 2; }
+  .reviews, .points, .price { padding-top: 64px; }
+  .price { margin-top: 64px; padding-bottom: 56px; }
+  .qr { display: none; }
+}

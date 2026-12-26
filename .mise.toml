@@ -13,8 +13,35 @@ lychee = "0.24.2"
 description = "Serve the site at https://as.dev.gshaw.ca, for the Mac and the phone over the tailnet (Caddy on lagoon forwards to :4080)"
 run = "hugo server --port 4080 --bind 127.0.0.1 --baseURL https://as.dev.gshaw.ca/ --appendPort=false --liveReloadPort 443 --openBrowser"
 
+# --printI18nWarnings with --panicOnWarning: a template string missing in a language fails.
 [tasks.build]
-run = "hugo --quiet --cleanDestinationDir --panicOnWarning"
+run = "hugo --quiet --cleanDestinationDir --panicOnWarning --printI18nWarnings"
+
+# Every page in every language: scripts/languages.sh.
+[tasks.languages]
+run = "scripts/languages.sh"
+
+[tasks.privacy]
+description = "Rebuild content/privacy.md from the AEDSim repo's Docs/privacy-policy.md"
+run = """
+new=$(mktemp)
+scripts/privacy.sh > "$new" && mv "$new" content/privacy.md
+"""
+
+# GitHub Actions has no checkout of the app, which is private, so this checks on the Mac only.
+[tasks.privacy-check]
+description = "Fail when the privacy page differs from the app repo's policy"
+run = """
+if ! git -C "${AEDSIM_REPO:-$HOME/Developer/AEDSim}" rev-parse -q --verify origin/main >/dev/null 2>&1; then
+  echo "Privacy page not checked: no AEDSim checkout here"
+  exit 0
+fi
+scripts/privacy.sh | diff content/privacy.md - && echo "Privacy page matches the AEDSim repo"
+"""
+
+# The screenshots, link previews and movies, from the app's 4.0 captures. See scripts/shots.py.
+[tasks.shots]
+run = "uv run -q --with pillow python -I scripts/shots.py"
 
 [tasks.spell]
 run = "cspell lint --no-progress ."
@@ -32,7 +59,7 @@ depends = ["build"]
 run = "lychee --offline --no-progress --fallback-extensions html --root-dir \"$PWD/public\" 'public/**/*.html'"
 
 [tasks.check]
-depends = ["spell", "markdownlint", "links"]
+depends = ["languages", "privacy-check", "spell", "markdownlint", "links"]
 
 # Run by deploy once Workers Builds has deployed main.
 [tasks.verify]
@@ -40,8 +67,20 @@ run = """
 set -e
 curl -fsS https://aedsim.com/ | grep "<title>AED Sim" >/dev/null
 echo "aedsim.com is up"
+langs=$(sed -nE 's/^\\[languages\\.([a-z-]+)\\]$/\\1/p' hugo.toml | grep -vx en)
+for lang in $langs; do
+  curl -fsS "https://aedsim.com/$lang/" | grep -i "<html lang=\\\"$lang\\\">" >/dev/null
+  curl -fsS -o /dev/null "https://aedsim.com/$lang/support"
+  curl -fsS -o /dev/null "https://aedsim.com/$lang/privacy"
+  curl -fsS -o /dev/null "https://aedsim.com/screenshots/$lang/shock.webp"
+done
+echo "$(echo "$langs" | wc -l | tr -d ' ') more languages' pages and screenshots are there"
+curl -fsS https://aedsim.com/.well-known/apple-app-site-association | grep '"/remote"' >/dev/null
+echo "The remote's link file is there"
 test "$(curl -s -o /dev/null -w '%{http_code}' https://aedsim.com/no-such-page/)" = 404
 echo "404 page works"
+# A branch's Preview answers a missing page with a bare "Not found", so this shows only on the live site.
+curl -s https://aedsim.com/de/no-such-page/ | grep -q '<html lang="de">' && echo "A missing German page gets the German 404" || echo "A missing German page does not get the German 404: look at not_found_handling"
 """
 
 # Workers Builds deploys main on push, so the push is the deploy.

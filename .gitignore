@@ -12,3 +12,6 @@ resources
 
 # Wrangler state from a deploy run on the Mac
 .wrangler
+
+# Scratch: mockup rounds
+tmp
